@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>เก็บสลิป • ยืนยันหมวดหมู่</title>
+  <title>เก็บสลิป • ยืนยันและจัดการหมวดหมู่</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,10 +19,12 @@
       --muted: #64748B;
       --border: #E2E8F0;
       --success: #16A34A;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 32px; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 36px; }
 
     .header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
@@ -31,23 +33,36 @@
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
     }
-    .header-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .header-title { font-size: 18px; font-weight: 700; }
     .header-sub { font-size: 12px; opacity: 0.88; margin-top: 4px; }
 
     .container { max-width: 480px; margin: -18px auto 0; padding: 0 16px; }
     .card {
       background: var(--card);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px 18px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       margin-bottom: 14px;
     }
 
-    .label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: block; }
+    .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .label { font-size: 13px; font-weight: 600; color: var(--muted); display: block; }
+    .manage-link-btn {
+      border: 1px solid #BFDBFE;
+      background: #EFF6FF;
+      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .manage-link-btn:active { background: #DBEAFE; }
+
     .amount-box {
       display: flex; align-items: center; gap: 8px;
       background: #F8FAFC; border: 1.5px solid var(--border);
-      border-radius: 12px; padding: 10px 14px;
+      border-radius: 12px; padding: 10px 14px; margin-top: 8px;
     }
     .amount-box:focus-within { border-color: var(--primary); background: #fff; }
     .currency { font-size: 24px; font-weight: 700; color: var(--primary); }
@@ -61,12 +76,12 @@
     .meta-key { color: var(--muted); flex-shrink: 0; }
     .meta-val { color: var(--text); font-weight: 500; text-align: right; word-break: break-word; }
 
-    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .cat-btn {
       border: 1.5px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 12px 10px;
+      padding: 11px 10px;
       border-radius: 12px;
       font-size: 14px;
       font-weight: 500;
@@ -82,20 +97,88 @@
       box-shadow: 0 2px 8px rgba(249, 115, 22, 0.18);
     }
 
-    .note-input {
-      width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 12px 14px; font-size: 14px; outline: none; color: var(--text);
+    .subcat-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
     }
-    .note-input:focus { border-color: var(--primary); }
+    .subcat-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .subcat-chip {
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .subcat-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    .empty-sub-hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    .text-input {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 11px 14px; font-size: 14px; outline: none; color: var(--text);
+      background: #fff;
+    }
+    .text-input:focus { border-color: var(--primary); }
 
     .submit-btn {
       width: 100%; background: var(--accent); color: #fff; border: none;
       padding: 15px; border-radius: 14px; font-size: 16px; font-weight: 600;
       cursor: pointer; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
-      transition: background 0.15s ease;
     }
     .submit-btn:active { background: var(--accent-hover); transform: scale(0.99); }
     .submit-btn:disabled { background: #CBD5E1; box-shadow: none; cursor: not-allowed; }
+
+    .primary-btn {
+      width: 100%; background: var(--primary); color: #fff; border: none;
+      padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .primary-btn:disabled { background: #94A3B8; cursor: not-allowed; }
+
+    /* หน้าจัดการหมวดหมู่ */
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; border: 1px solid var(--border); color: var(--text);
+      padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; margin-bottom: 12px;
+    }
+    .add-row { display: flex; gap: 8px; }
+    .add-row .text-input { flex: 1; padding: 10px 12px; font-size: 13px; }
+    .add-small-btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 0 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .manage-item {
+      border: 1px solid var(--border); border-radius: 14px; padding: 13px;
+      background: #F8FAFC; margin-bottom: 10px;
+    }
+    .manage-item-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .manage-main-name { font-size: 15px; font-weight: 700; color: var(--text); }
+    .del-main-btn {
+      background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA;
+      padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .sub-tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .sub-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; border: 1px solid var(--border); border-radius: 999px;
+      padding: 4px 10px; font-size: 12px; color: var(--text);
+    }
+    .sub-tag-del {
+      background: none; border: none; color: var(--danger);
+      font-size: 14px; font-weight: 700; cursor: pointer; line-height: 1;
+    }
 
     .state-box { text-align: center; padding: 36px 20px; }
     .spinner {
@@ -110,7 +193,7 @@
       margin: 0 auto 14px;
     }
     .error-icon {
-      width: 64px; height: 64px; border-radius: 50%; background: #FEE2E2; color: #DC2626;
+      width: 64px; height: 64px; border-radius: 50%; background: #FEE2E2; color: var(--danger);
       display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700;
       margin: 0 auto 14px;
     }
@@ -121,25 +204,21 @@
       background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
       padding: 14px; text-align: left; margin-bottom: 20px;
     }
-    .close-btn {
-      width: 100%; background: var(--primary); color: #fff; border: none;
-      padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer;
-    }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
   <div class="header">
-    <div class="header-title">เก็บสลิป • ยืนยันหมวดหมู่</div>
-    <div class="header-sub">ตรวจสอบยอดเงินและเลือกหมวดหมู่เพื่อบันทึกลง Google Sheet</div>
+    <div id="header-title" class="header-title">เก็บสลิป • ยืนยันหมวดหมู่</div>
+    <div id="header-sub" class="header-sub">ตรวจสอบยอดเงินและเลือกหมวดหมู่เพื่อบันทึกลง Google Sheet</div>
   </div>
 
   <div class="container">
     <!-- 1. หน้าจอโหลดข้อมูล -->
     <div id="view-loading" class="card state-box">
       <div class="spinner"></div>
-      <div class="state-title" style="font-size:16px;">กำลังโหลดข้อมูลสลิป...</div>
+      <div class="state-title" style="font-size:16px;">กำลังโหลดข้อมูล...</div>
       <div class="state-desc" style="margin-bottom:0;">กรุณารอสักครู่ครับ</div>
     </div>
 
@@ -159,37 +238,69 @@
       </div>
 
       <div class="card">
-        <label class="label">เลือกหมวดหมู่รายจ่าย *</label>
+        <div class="label-row">
+          <span class="label">เลือกหมวดหมู่หลัก *</span>
+          <button type="button" class="manage-link-btn" onclick="openManageView()">⚙️ จัดการหมวดหมู่</button>
+        </div>
         <div id="cat-grid" class="cat-grid"></div>
+
+        <div id="subcat-wrap" class="subcat-wrap">
+          <span class="label">เลือกหมวดหมู่ย่อย (ไม่บังคับ)</span>
+          <div id="subcat-chips" class="subcat-chips"></div>
+          <div id="empty-sub-hint" class="empty-sub-hint hidden">ยังไม่มีหมวดหมู่ย่อยในหมวดนี้ กด "⚙️ จัดการหมวดหมู่" เพื่อเพิ่มได้</div>
+        </div>
       </div>
 
       <div class="card">
-        <label class="label" for="input-note">บันทึกช่วยจำเพิ่มเติม (ไม่บังคับ)</label>
-        <input id="input-note" class="note-input" type="text" placeholder="เช่น ค่าน้ำมันรถ, ซื้อวัตถุดิบเข้าร้าน..." />
+        <label class="label" for="input-note" style="margin-bottom:8px;">บันทึกช่วยจำเพิ่มเติม (ไม่บังคับ)</label>
+        <input id="input-note" class="text-input" type="text" placeholder="เช่น ค่าน้ำมันรถ, ซื้อวัตถุดิบเข้าร้าน..." />
       </div>
 
       <button id="btn-submit" class="submit-btn" onclick="submitConfirm()">บันทึกข้อมูลลง Google Sheet</button>
     </div>
 
-    <!-- 3. หน้าจอบันทึกสำเร็จ -->
+    <!-- 3. หน้าจอจัดการหมวดหมู่หลัก & ย่อย -->
+    <div id="view-manage" class="hidden">
+      <button id="btn-back-form" type="button" class="back-btn" onclick="backToForm()">← กลับหน้ายืนยันสลิป</button>
+
+      <div class="card">
+        <label class="label" style="margin-bottom:8px;">เพิ่มหมวดหมู่หลักใหม่</label>
+        <div class="add-row">
+          <input id="input-new-main" class="text-input" type="text" placeholder="เช่น ค่าน้ำมัน, เงินเบิกพนักงาน, ซ่อมรถ" />
+          <button type="button" class="add-small-btn" onclick="addMainCategory()">+ เพิ่ม</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label-row">
+          <span class="label">รายการหมวดหมู่ทั้งหมด (เพิ่ม/ลบได้)</span>
+        </div>
+        <div id="manage-list"></div>
+      </div>
+
+      <button id="btn-save-cats" type="button" class="submit-btn" onclick="saveCategoriesToSheet()">บันทึกการตั้งค่าหมวดหมู่</button>
+    </div>
+
+    <!-- 4. หน้าจอบันทึกสำเร็จ -->
     <div id="view-success" class="card state-box hidden">
       <div class="success-icon">✓</div>
       <div id="success-title" class="state-title">บันทึกเรียบร้อยแล้ว!</div>
       <div class="state-desc">ข้อมูลถูกจัดเก็บลง Google Sheet ส่วนตัวของคุณแล้วครับ</div>
       <div class="summary-pill">
         <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">ยอดเงิน</span><span id="sum-amount" class="meta-val" style="color:var(--primary);font-weight:700;">-</span></div>
-        <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">หมวดหมู่</span><span id="sum-cat" class="meta-val">-</span></div>
+        <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">หมวดหมู่หลัก</span><span id="sum-cat" class="meta-val">-</span></div>
+        <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">หมวดหมู่ย่อย</span><span id="sum-subcat" class="meta-val">-</span></div>
         <div class="meta-row"><span class="meta-key">บันทึกช่วยจำ</span><span id="sum-note" class="meta-val">-</span></div>
       </div>
-      <button class="close-btn" onclick="closeLiffWindow()">ปิดหน้าต่างกลับเข้าแชท</button>
+      <button class="primary-btn" onclick="closeLiffWindow()">ปิดหน้าต่างกลับเข้าแชท</button>
     </div>
 
-    <!-- 4. หน้าจอแจ้งเตือนข้อผิดพลาด -->
+    <!-- 5. หน้าจอแจ้งเตือนข้อผิดพลาด -->
     <div id="view-error" class="card state-box hidden">
       <div class="error-icon">!</div>
       <div class="state-title">ไม่สามารถโหลดข้อมูลได้</div>
       <div id="error-msg" class="state-desc">กรุณาลองเปิดผ่านปุ่มในแชท LINE อีกครั้งครับ</div>
-      <button class="close-btn" onclick="closeLiffWindow()">ปิดหน้าต่าง</button>
+      <button class="primary-btn" onclick="closeLiffWindow()">ปิดหน้าต่าง</button>
     </div>
   </div>
 
@@ -199,12 +310,23 @@
 
     let currentUserId = '';
     let currentTxId = '';
+    let manageOnlyMode = false;
+    let categoriesData = [];
+    let draftCategories = [];
     let selectedCategory = '';
+    let selectedSubcategory = '';
 
     function showView(viewId) {
-      ['view-loading', 'view-form', 'view-success', 'view-error'].forEach(id => {
+      ['view-loading', 'view-form', 'view-manage', 'view-success', 'view-error'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== viewId);
       });
+      if (viewId === 'view-manage') {
+        document.getElementById('header-title').textContent = 'จัดการหมวดหมู่หลัก & ย่อย';
+        document.getElementById('header-sub').textContent = 'เพิ่มหรือลบหมวดหมู่ได้ตามต้องการ แล้วกดบันทึกด้านล่าง';
+      } else {
+        document.getElementById('header-title').textContent = 'เก็บสลิป • ยืนยันหมวดหมู่';
+        document.getElementById('header-sub').textContent = 'ตรวจสอบยอดเงินและเลือกหมวดหมู่เพื่อบันทึกลง Google Sheet';
+      }
     }
 
     function showError(msg) {
@@ -212,17 +334,30 @@
       showView('view-error');
     }
 
-    function getTxParam() {
+    function getQueryParam(key) {
       const params = new URLSearchParams(window.location.search);
-      let tx = params.get('tx');
-      if (!tx && params.get('liff.state')) {
+      let val = params.get(key);
+      if (!val && params.get('liff.state')) {
         const stateStr = params.get('liff.state');
         const qIndex = stateStr.indexOf('?');
         if (qIndex !== -1) {
-          tx = new URLSearchParams(stateStr.slice(qIndex)).get('tx');
+          val = new URLSearchParams(stateStr.slice(qIndex)).get(key);
         }
       }
-      return tx || '';
+      return val || '';
+    }
+
+    function normalizeCategories(rawList) {
+      if (!Array.isArray(rawList) || rawList.length === 0) {
+        return [{ name: 'อื่นๆ', subs: [] }];
+      }
+      return rawList.map(item => {
+        if (typeof item === 'string') return { name: item, subs: [] };
+        return {
+          name: String(item.name || '').trim(),
+          subs: Array.isArray(item.subs) ? item.subs.map(s => String(s).trim()).filter(Boolean) : []
+        };
+      }).filter(c => c.name);
     }
 
     function formatSlipDate(raw) {
@@ -234,26 +369,241 @@
       return d.toLocaleDateString('th-TH', { timeZone: 'Asia/Bangkok', year: 'numeric', month: 'short', day: 'numeric' });
     }
 
-    function renderCategories(categories) {
+    function renderCategories() {
       const grid = document.getElementById('cat-grid');
       grid.innerHTML = '';
-      categories.forEach((cat, idx) => {
+
+      if (!categoriesData.some(c => c.name === selectedCategory)) {
+        selectedCategory = categoriesData.length > 0 ? categoriesData[0].name : '';
+        selectedSubcategory = '';
+      }
+
+      categoriesData.forEach(cat => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'cat-btn' + (idx === 0 ? ' active' : '');
-        btn.textContent = cat;
-        if (idx === 0) selectedCategory = cat;
-
+        btn.className = 'cat-btn' + (cat.name === selectedCategory ? ' active' : '');
+        btn.textContent = cat.name;
         btn.onclick = () => {
-          selectedCategory = cat;
-          document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+          selectedCategory = cat.name;
+          selectedSubcategory = '';
+          renderCategories();
         };
         grid.appendChild(btn);
       });
+
+      renderSubcategories();
     }
 
+    function renderSubcategories() {
+      const chipsEl = document.getElementById('subcat-chips');
+      const hintEl = document.getElementById('empty-sub-hint');
+      chipsEl.innerHTML = '';
+
+      const activeMain = categoriesData.find(c => c.name === selectedCategory);
+      const subs = (activeMain && activeMain.subs) || [];
+
+      if (subs.length === 0) {
+        hintEl.classList.remove('hidden');
+        return;
+      }
+      hintEl.classList.add('hidden');
+
+      subs.forEach(sub => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'subcat-chip' + (sub === selectedSubcategory ? ' active' : '');
+        chip.textContent = sub;
+        chip.onclick = () => {
+          selectedSubcategory = (selectedSubcategory === sub) ? '' : sub;
+          renderSubcategories();
+        };
+        chipsEl.appendChild(chip);
+      });
+    }
+
+    // ==================== โหมดจัดการหมวดหมู่ ====================
+
+    function openManageView() {
+      draftCategories = JSON.parse(JSON.stringify(categoriesData));
+      document.getElementById('btn-back-form').classList.toggle('hidden', manageOnlyMode);
+      renderManageList();
+      showView('view-manage');
+    }
+
+    function backToForm() {
+      showView('view-form');
+    }
+
+    function addMainCategory() {
+      const input = document.getElementById('input-new-main');
+      const name = input.value.trim();
+      if (!name) return;
+      if (draftCategories.some(c => c.name === name)) {
+        alert('มีหมวดหมู่หลักนี้อยู่แล้วครับ');
+        return;
+      }
+      draftCategories.push({ name: name, subs: [] });
+      input.value = '';
+      renderManageList();
+    }
+
+    function renderManageList() {
+      const listEl = document.getElementById('manage-list');
+      listEl.innerHTML = '';
+
+      if (draftCategories.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-sub-hint';
+        empty.textContent = 'ยังไม่มีหมวดหมู่ กรุณาเพิ่มหมวดหมู่หลักด้านบน';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      draftCategories.forEach((cat, mainIdx) => {
+        const item = document.createElement('div');
+        item.className = 'manage-item';
+
+        const head = document.createElement('div');
+        head.className = 'manage-item-head';
+
+        const title = document.createElement('span');
+        title.className = 'manage-main-name';
+        title.textContent = cat.name;
+
+        const delMainBtn = document.createElement('button');
+        delMainBtn.type = 'button';
+        delMainBtn.className = 'del-main-btn';
+        delMainBtn.textContent = 'ลบหมวดนี้';
+        delMainBtn.onclick = () => {
+          if (draftCategories.length <= 1) {
+            alert('ต้องเหลือหมวดหมู่หลักไว้อย่างน้อย 1 หมวดหมู่ครับ');
+            return;
+          }
+          if (confirm('ลบหมวดหมู่หลัก "' + cat.name + '" และหมวดหมู่ย่อยข้างในทั้งหมด?')) {
+            draftCategories.splice(mainIdx, 1);
+            renderManageList();
+          }
+        };
+
+        head.appendChild(title);
+        head.appendChild(delMainBtn);
+        item.appendChild(head);
+
+        const tagList = document.createElement('div');
+        tagList.className = 'sub-tag-list';
+        if (cat.subs.length === 0) {
+          const noneTxt = document.createElement('span');
+          noneTxt.className = 'empty-sub-hint';
+          noneTxt.textContent = 'ยังไม่มีหมวดย่อย';
+          tagList.appendChild(noneTxt);
+        } else {
+          cat.subs.forEach((sub, subIdx) => {
+            const tag = document.createElement('span');
+            tag.className = 'sub-tag';
+
+            const subTxt = document.createElement('span');
+            subTxt.textContent = sub;
+
+            const delSubBtn = document.createElement('button');
+            delSubBtn.type = 'button';
+            delSubBtn.className = 'sub-tag-del';
+            delSubBtn.textContent = '×';
+            delSubBtn.onclick = () => {
+              draftCategories[mainIdx].subs.splice(subIdx, 1);
+              renderManageList();
+            };
+
+            tag.appendChild(subTxt);
+            tag.appendChild(delSubBtn);
+            tagList.appendChild(tag);
+          });
+        }
+        item.appendChild(tagList);
+
+        const addSubRow = document.createElement('div');
+        addSubRow.className = 'add-row';
+
+        const subInput = document.createElement('input');
+        subInput.type = 'text';
+        subInput.className = 'text-input';
+        subInput.placeholder = 'เพิ่มหมวดย่อยใน "' + cat.name + '"...';
+
+        const addSubFn = () => {
+          const val = subInput.value.trim().replace(/,/g, ' ');
+          if (!val) return;
+          if (draftCategories[mainIdx].subs.includes(val)) {
+            alert('มีหมวดย่อยนี้อยู่แล้วครับ');
+            return;
+          }
+          draftCategories[mainIdx].subs.push(val);
+          renderManageList();
+        };
+
+        subInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); addSubFn(); }
+        });
+
+        const addSubBtn = document.createElement('button');
+        addSubBtn.type = 'button';
+        addSubBtn.className = 'add-small-btn';
+        addSubBtn.textContent = '+ ย่อย';
+        addSubBtn.onclick = addSubFn;
+
+        addSubRow.appendChild(subInput);
+        addSubRow.appendChild(addSubBtn);
+        item.appendChild(addSubRow);
+
+        listEl.appendChild(item);
+      });
+    }
+
+    async function saveCategoriesToSheet() {
+      if (draftCategories.length === 0) {
+        alert('ต้องมีหมวดหมู่หลักอย่างน้อย 1 รายการครับ');
+        return;
+      }
+
+      const btn = document.getElementById('btn-save-cats');
+      btn.disabled = true;
+      btn.textContent = 'กำลังบันทึกหมวดหมู่ลง Google Sheet...';
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'save_categories',
+            user_id: currentUserId,
+            categories: draftCategories
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'บันทึกหมวดหมู่ไม่สำเร็จ');
+
+        categoriesData = normalizeCategories(data.categories);
+        renderCategories();
+
+        if (manageOnlyMode) {
+          alert('บันทึกหมวดหมู่เรียบร้อยแล้วครับ');
+        } else {
+          showView('view-form');
+        }
+      } catch (err) {
+        alert('บันทึกไม่สำเร็จ: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'บันทึกการตั้งค่าหมวดหมู่';
+      }
+    }
+
+    // ==================== โหลดข้อมูลเริ่มต้น & ยืนยันสลิป ====================
+
     async function initApp() {
+      document.getElementById('input-new-main').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); addMainCategory(); }
+      });
+
       try {
         await liff.init({ liffId: LIFF_ID });
         if (!liff.isLoggedIn()) {
@@ -261,13 +611,24 @@
           return;
         }
 
-        currentTxId = getTxParam();
+        const profile = await liff.getProfile();
+        currentUserId = profile.userId;
+        currentTxId = getQueryParam('tx');
+        const mode = getQueryParam('mode');
+
+        if (mode === 'manage' && !currentTxId) {
+          manageOnlyMode = true;
+          const res = await fetch(`${GAS_API_URL}?action=get_categories&uid=${encodeURIComponent(currentUserId)}`, { redirect: 'follow' });
+          const data = await res.json();
+          if (!data.ok) return showError(data.error || 'โหลดข้อมูลหมวดหมู่ไม่สำเร็จ');
+          categoriesData = normalizeCategories(data.categories);
+          openManageView();
+          return;
+        }
+
         if (!currentTxId) {
           return showError('ไม่พบรหัสอ้างอิงสลิป (tx) กรุณากดเปิดจากปุ่มในการ์ดแชท LINE ครับ');
         }
-
-        const profile = await liff.getProfile();
-        currentUserId = profile.userId;
 
         const url = `${GAS_API_URL}?action=get_pending&tx=${encodeURIComponent(currentTxId)}&uid=${encodeURIComponent(currentUserId)}`;
         const res = await fetch(url, { redirect: 'follow' });
@@ -282,6 +643,7 @@
           document.getElementById('success-title').textContent = 'รายการนี้ยืนยันไปแล้ว';
           document.getElementById('sum-amount').textContent = '฿ ' + Number(slip.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 });
           document.getElementById('sum-cat').textContent = 'บันทึกใน Google Sheet แล้ว';
+          document.getElementById('sum-subcat').textContent = '-';
           document.getElementById('sum-note').textContent = slip.receiver || '-';
           return showView('view-success');
         }
@@ -291,7 +653,8 @@
         document.getElementById('meta-bank').textContent = slip.bank_name || '-';
         document.getElementById('meta-receiver').textContent = slip.receiver || '-';
 
-        renderCategories(data.categories || ['ต้นทุนสินค้า', 'ค่าอาหาร', 'ค่าเดินทาง', 'ค่าบิล/เช่า', 'ค่าการตลาด', 'อื่นๆ']);
+        categoriesData = normalizeCategories(data.categories);
+        renderCategories();
         showView('view-form');
       } catch (err) {
         showError('เกิดข้อผิดพลาดในการเชื่อมต่อ: ' + err.message);
@@ -307,7 +670,7 @@
         return;
       }
       if (!selectedCategory) {
-        alert('กรุณาเลือกหมวดหมู่รายจ่ายครับ');
+        alert('กรุณาเลือกหมวดหมู่หลักครับ');
         return;
       }
 
@@ -326,6 +689,7 @@
             user_id: currentUserId,
             amount: amountVal,
             category: selectedCategory,
+            subcategory: selectedSubcategory,
             note: noteVal
           })
         });
@@ -338,6 +702,7 @@
         document.getElementById('success-title').textContent = 'บันทึกเรียบร้อยแล้ว!';
         document.getElementById('sum-amount').textContent = '฿ ' + amountVal.toLocaleString('th-TH', { minimumFractionDigits: 2 });
         document.getElementById('sum-cat').textContent = selectedCategory;
+        document.getElementById('sum-subcat').textContent = selectedSubcategory || '-';
         document.getElementById('sum-note').textContent = noteVal || '-';
         showView('view-success');
       } catch (err) {
