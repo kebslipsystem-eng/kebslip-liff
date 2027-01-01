@@ -180,7 +180,8 @@
       font-size: 14px; font-weight: 700; cursor: pointer; line-height: 1;
     }
 
-    .state-box { text-align: center; padding: 36px 20px; }
+    /* หน้าสรุปผล + ยอดรวมหมวดหมู่ */
+    .state-box { text-align: center; padding: 26px 18px; }
     .spinner {
       width: 38px; height: 38px; border: 4px solid #E2E8F0; border-top-color: var(--primary);
       border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 14px;
@@ -188,9 +189,17 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .success-icon {
-      width: 64px; height: 64px; border-radius: 50%; background: #DCFCE7; color: var(--success);
-      display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700;
-      margin: 0 auto 14px;
+      width: 58px; height: 58px; border-radius: 50%; background: #DCFCE7; color: var(--success);
+      display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700;
+      margin: 0 auto 10px;
+    }
+    .status-badge {
+      display: inline-block;
+      background: #DCFCE7; color: #15803D;
+      border: 1px solid #BBF7D0;
+      font-size: 12px; font-weight: 600;
+      padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 14px;
     }
     .error-icon {
       width: 64px; height: 64px; border-radius: 50%; background: #FEE2E2; color: var(--danger);
@@ -198,11 +207,45 @@
       margin: 0 auto 14px;
     }
     .state-title { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
-    .state-desc { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+    .state-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+
+    .cat-total-card {
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFF7ED 100%);
+      border: 1.5px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .cat-total-label {
+      font-size: 12px; font-weight: 600; color: var(--primary-dark);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .cat-total-count {
+      background: #DBEAFE; color: var(--primary-dark);
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; flex-shrink: 0;
+    }
+    .cat-total-amount {
+      font-size: 26px; font-weight: 700; color: var(--primary);
+      margin-top: 4px;
+    }
+    .sub-total-row {
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed #CBD5E1;
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 8px;
+    }
+    .sub-total-label { color: #9A3412; font-weight: 500; }
+    .sub-total-val { color: #C2410C; font-weight: 700; flex-shrink: 0; }
+
+    .month-total-row {
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid #CBD5E1;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px;
+      color: var(--muted);
+    }
+    .month-total-val { color: var(--text); font-weight: 700; flex-shrink: 0; }
 
     .summary-pill {
       background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; text-align: left; margin-bottom: 20px;
+      padding: 13px 14px; text-align: left; margin-bottom: 18px;
     }
     .hidden { display: none !important; }
   </style>
@@ -281,17 +324,39 @@
       <button id="btn-save-cats" type="button" class="submit-btn" onclick="saveCategoriesToSheet()">บันทึกการตั้งค่าหมวดหมู่</button>
     </div>
 
-    <!-- 4. หน้าจอบันทึกสำเร็จ -->
+    <!-- 4. หน้าจอบันทึกสำเร็จ + สรุปยอดรวมหมวดหมู่ -->
     <div id="view-success" class="card state-box hidden">
       <div class="success-icon">✓</div>
       <div id="success-title" class="state-title">บันทึกเรียบร้อยแล้ว!</div>
-      <div class="state-desc">ข้อมูลถูกจัดเก็บลง Google Sheet ส่วนตัวของคุณแล้วครับ</div>
+      <div id="success-badge" class="status-badge">✓ สถานะ: บันทึกลง Google Sheet แล้ว</div>
+
+      <!-- การ์ดไฮไลต์ยอดรวมหมวดหมู่เดือนนี้ -->
+      <div id="summary-highlight" class="cat-total-card hidden">
+        <div class="cat-total-label">
+          <span id="sum-cat-title">ยอดรวมหมวดหมู่เดือนนี้</span>
+          <span id="sum-cat-count" class="cat-total-count">0 รายการ</span>
+        </div>
+        <div id="sum-cat-total" class="cat-total-amount">฿ 0.00</div>
+
+        <div id="sum-sub-box" class="sub-total-row hidden">
+          <span id="sum-sub-title" class="sub-total-label">หมวดย่อย</span>
+          <span id="sum-sub-total" class="sub-total-val">฿ 0.00</span>
+        </div>
+
+        <div class="month-total-row">
+          <span id="sum-month-title">รวมทุกหมวดเดือนนี้</span>
+          <span id="sum-month-total" class="month-total-val">฿ 0.00</span>
+        </div>
+      </div>
+
+      <!-- รายละเอียดสลิปใบนี้ -->
       <div class="summary-pill">
-        <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">ยอดเงิน</span><span id="sum-amount" class="meta-val" style="color:var(--primary);font-weight:700;">-</span></div>
+        <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">ยอดสลิปนี้</span><span id="sum-amount" class="meta-val" style="color:var(--accent);font-weight:700;">-</span></div>
         <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">หมวดหมู่หลัก</span><span id="sum-cat" class="meta-val">-</span></div>
         <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">หมวดหมู่ย่อย</span><span id="sum-subcat" class="meta-val">-</span></div>
         <div class="meta-row"><span class="meta-key">บันทึกช่วยจำ</span><span id="sum-note" class="meta-val">-</span></div>
       </div>
+
       <button class="primary-btn" onclick="closeLiffWindow()">ปิดหน้าต่างกลับเข้าแชท</button>
     </div>
 
@@ -323,6 +388,9 @@
       if (viewId === 'view-manage') {
         document.getElementById('header-title').textContent = 'จัดการหมวดหมู่หลัก & ย่อย';
         document.getElementById('header-sub').textContent = 'เพิ่มหรือลบหมวดหมู่ได้ตามต้องการ แล้วกดบันทึกด้านล่าง';
+      } else if (viewId === 'view-success') {
+        document.getElementById('header-title').textContent = 'เก็บสลิป • สรุปผลรายการ';
+        document.getElementById('header-sub').textContent = 'อัปเดตยอดรวมรายเดือนลง Google Sheet เรียบร้อย';
       } else {
         document.getElementById('header-title').textContent = 'เก็บสลิป • ยืนยันหมวดหมู่';
         document.getElementById('header-sub').textContent = 'ตรวจสอบยอดเงินและเลือกหมวดหมู่เพื่อบันทึกลง Google Sheet';
@@ -347,6 +415,22 @@
       return val || '';
     }
 
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('th-TH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatThaiMonth(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return 'เดือนนี้';
+      const parts = ym.split('-');
+      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const mIdx = parseInt(parts[1], 10) - 1;
+      const thYear = parseInt(parts[0], 10) + 543;
+      return (months[mIdx] || parts[1]) + ' ' + thYear;
+    }
+
     function normalizeCategories(rawList) {
       if (!Array.isArray(rawList) || rawList.length === 0) {
         return [{ name: 'อื่นๆ', subs: [] }];
@@ -367,6 +451,45 @@
       const d = new Date(s);
       if (isNaN(d.getTime())) return s;
       return d.toLocaleDateString('th-TH', { timeZone: 'Asia/Bangkok', year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function renderSuccessView(opts) {
+      document.getElementById('success-title').textContent = opts.title || 'บันทึกเรียบร้อยแล้ว!';
+      document.getElementById('success-badge').textContent = opts.badgeText || '✓ สถานะ: บันทึกลง Google Sheet แล้ว';
+      document.getElementById('sum-amount').textContent = '฿ ' + formatMoney(opts.amount);
+      document.getElementById('sum-cat').textContent = opts.category || '-';
+      document.getElementById('sum-subcat').textContent = opts.subcategory || '-';
+      document.getElementById('sum-note').textContent = opts.note || '-';
+
+      const highlightEl = document.getElementById('summary-highlight');
+      const summary = opts.summary;
+
+      if (summary && opts.category) {
+        const monthText = formatThaiMonth(summary.month);
+        document.getElementById('sum-cat-title').textContent = 'รวมหมวด "' + opts.category + '" (' + monthText + ')';
+        document.getElementById('sum-cat-count').textContent = (summary.category_count || 0) + ' รายการ';
+        document.getElementById('sum-cat-total').textContent = '฿ ' + formatMoney(summary.category_total);
+
+        const subBox = document.getElementById('sum-sub-box');
+        if (opts.subcategory) {
+          document.getElementById('sum-sub-title').textContent =
+            'หมวดย่อย "' + opts.subcategory + '" (' + (summary.subcategory_count || 0) + ' รายการ)';
+          document.getElementById('sum-sub-total').textContent = '฿ ' + formatMoney(summary.subcategory_total);
+          subBox.classList.remove('hidden');
+        } else {
+          subBox.classList.add('hidden');
+        }
+
+        document.getElementById('sum-month-title').textContent =
+          'รายจ่ายรวมทุกหมวด (' + monthText + ' • ' + (summary.month_count || 0) + ' รายการ)';
+        document.getElementById('sum-month-total').textContent = '฿ ' + formatMoney(summary.month_total);
+
+        highlightEl.classList.remove('hidden');
+      } else {
+        highlightEl.classList.add('hidden');
+      }
+
+      showView('view-success');
     }
 
     function renderCategories() {
@@ -640,12 +763,16 @@
 
         const slip = data.slip;
         if (slip.status === 'CONFIRMED') {
-          document.getElementById('success-title').textContent = 'รายการนี้ยืนยันไปแล้ว';
-          document.getElementById('sum-amount').textContent = '฿ ' + Number(slip.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 });
-          document.getElementById('sum-cat').textContent = 'บันทึกใน Google Sheet แล้ว';
-          document.getElementById('sum-subcat').textContent = '-';
-          document.getElementById('sum-note').textContent = slip.receiver || '-';
-          return showView('view-success');
+          const saved = data.saved_record || {};
+          return renderSuccessView({
+            title: 'รายการนี้บันทึกไว้แล้ว',
+            badgeText: '✓ สถานะ: ยืนยันลง Google Sheet เรียบร้อยแล้ว',
+            amount: saved.amount !== undefined ? saved.amount : slip.amount,
+            category: saved.category || 'บันทึกใน Google Sheet แล้ว',
+            subcategory: saved.subcategory || '',
+            note: saved.note || slip.receiver || '-',
+            summary: data.summary || null
+          });
         }
 
         document.getElementById('input-amount').value = Number(slip.amount || 0).toFixed(2);
@@ -676,7 +803,7 @@
 
       const btn = document.getElementById('btn-submit');
       btn.disabled = true;
-      btn.textContent = 'กำลังบันทึกลง Google Sheet...';
+      btn.textContent = 'กำลังบันทึกและคำนวณยอดรวม...';
 
       try {
         const res = await fetch(GAS_API_URL, {
@@ -699,12 +826,15 @@
           throw new Error(data.error || 'บันทึกไม่สำเร็จ');
         }
 
-        document.getElementById('success-title').textContent = 'บันทึกเรียบร้อยแล้ว!';
-        document.getElementById('sum-amount').textContent = '฿ ' + amountVal.toLocaleString('th-TH', { minimumFractionDigits: 2 });
-        document.getElementById('sum-cat').textContent = selectedCategory;
-        document.getElementById('sum-subcat').textContent = selectedSubcategory || '-';
-        document.getElementById('sum-note').textContent = noteVal || '-';
-        showView('view-success');
+        renderSuccessView({
+          title: data.already_confirmed ? 'รายการนี้บันทึกไว้แล้ว' : 'บันทึกเรียบร้อยแล้ว!',
+          badgeText: '✓ สถานะ: บันทึกลง Google Sheet สำเร็จ',
+          amount: data.amount !== undefined ? data.amount : amountVal,
+          category: data.category || selectedCategory,
+          subcategory: data.subcategory !== undefined ? data.subcategory : selectedSubcategory,
+          note: data.note !== undefined ? data.note : noteVal,
+          summary: data.summary || null
+        });
       } catch (err) {
         alert('บันทึกไม่สำเร็จ: ' + err.message);
         btn.disabled = false;
