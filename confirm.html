@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>เก็บสลิป • ยืนยันหมวดหมู่</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1D4ED8;
+      --primary-dark: #1E40AF;
+      --accent: #F97316;
+      --accent-hover: #EA580C;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --success: #16A34A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 32px; }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 18px 20px 28px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+    .header-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .header-sub { font-size: 12px; opacity: 0.88; margin-top: 4px; }
+
+    .container { max-width: 480px; margin: -18px auto 0; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      margin-bottom: 14px;
+    }
+
+    .label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: block; }
+    .amount-box {
+      display: flex; align-items: center; gap: 8px;
+      background: #F8FAFC; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 10px 14px;
+    }
+    .amount-box:focus-within { border-color: var(--primary); background: #fff; }
+    .currency { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .amount-input {
+      width: 100%; border: none; outline: none; background: transparent;
+      font-size: 26px; font-weight: 700; color: var(--text);
+    }
+
+    .meta-list { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .meta-row { display: flex; justify-content: space-between; font-size: 13px; gap: 12px; }
+    .meta-key { color: var(--muted); flex-shrink: 0; }
+    .meta-val { color: var(--text); font-weight: 500; text-align: right; word-break: break-word; }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .cat-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .cat-btn.active {
+      background: #FFF7ED;
+      border-color: var(--accent);
+      color: #C2410C;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.18);
+    }
+
+    .note-input {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 14px; outline: none; color: var(--text);
+    }
+    .note-input:focus { border-color: var(--primary); }
+
+    .submit-btn {
+      width: 100%; background: var(--accent); color: #fff; border: none;
+      padding: 15px; border-radius: 14px; font-size: 16px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      transition: background 0.15s ease;
+    }
+    .submit-btn:active { background: var(--accent-hover); transform: scale(0.99); }
+    .submit-btn:disabled { background: #CBD5E1; box-shadow: none; cursor: not-allowed; }
+
+    .state-box { text-align: center; padding: 36px 20px; }
+    .spinner {
+      width: 38px; height: 38px; border: 4px solid #E2E8F0; border-top-color: var(--primary);
+      border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .success-icon {
+      width: 64px; height: 64px; border-radius: 50%; background: #DCFCE7; color: var(--success);
+      display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700;
+      margin: 0 auto 14px;
+    }
+    .error-icon {
+      width: 64px; height: 64px; border-radius: 50%; background: #FEE2E2; color: #DC2626;
+      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700;
+      margin: 0 auto 14px;
+    }
+    .state-title { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    .state-desc { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+
+    .summary-pill {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; text-align: left; margin-bottom: 20px;
+    }
+    .close-btn {
+      width: 100%; background: var(--primary); color: #fff; border: none;
+      padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-title">เก็บสลิป • ยืนยันหมวดหมู่</div>
+    <div class="header-sub">ตรวจสอบยอดเงินและเลือกหมวดหมู่เพื่อบันทึกลง Google Sheet</div>
+  </div>
+
+  <div class="container">
+    <!-- 1. หน้าจอโหลดข้อมูล -->
+    <div id="view-loading" class="card state-box">
+      <div class="spinner"></div>
+      <div class="state-title" style="font-size:16px;">กำลังโหลดข้อมูลสลิป...</div>
+      <div class="state-desc" style="margin-bottom:0;">กรุณารอสักครู่ครับ</div>
+    </div>
+
+    <!-- 2. หน้าจอฟอร์มยืนยันสลิป -->
+    <div id="view-form" class="hidden">
+      <div class="card">
+        <label class="label" for="input-amount">ยอดเงินในสลิป (แก้ไขได้)</label>
+        <div class="amount-box">
+          <span class="currency">฿</span>
+          <input id="input-amount" class="amount-input" type="number" step="0.01" inputmode="decimal" />
+        </div>
+        <div class="meta-list">
+          <div class="meta-row"><span class="meta-key">วันที่สลิป</span><span id="meta-date" class="meta-val">-</span></div>
+          <div class="meta-row"><span class="meta-key">ธนาคาร/ที่มา</span><span id="meta-bank" class="meta-val">-</span></div>
+          <div class="meta-row"><span class="meta-key">ผู้รับ/รายการ</span><span id="meta-receiver" class="meta-val">-</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="label">เลือกหมวดหมู่รายจ่าย *</label>
+        <div id="cat-grid" class="cat-grid"></div>
+      </div>
+
+      <div class="card">
+        <label class="label" for="input-note">บันทึกช่วยจำเพิ่มเติม (ไม่บังคับ)</label>
+        <input id="input-note" class="note-input" type="text" placeholder="เช่น ค่าน้ำมันรถ, ซื้อวัตถุดิบเข้าร้าน..." />
+      </div>
+
+      <button id="btn-submit" class="submit-btn" onclick="submitConfirm()">บันทึกข้อมูลลง Google Sheet</button>
+    </div>
+
+    <!-- 3. หน้าจอบันทึกสำเร็จ -->
+    <div id="view-success" class="card state-box hidden">
+      <div class="success-icon">✓</div>
+      <div id="success-title" class="state-title">บันทึกเรียบร้อยแล้ว!</div>
+      <div class="state-desc">ข้อมูลถูกจัดเก็บลง Google Sheet ส่วนตัวของคุณแล้วครับ</div>
+      <div class="summary-pill">
+        <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">ยอดเงิน</span><span id="sum-amount" class="meta-val" style="color:var(--primary);font-weight:700;">-</span></div>
+        <div class="meta-row" style="margin-bottom:6px;"><span class="meta-key">หมวดหมู่</span><span id="sum-cat" class="meta-val">-</span></div>
+        <div class="meta-row"><span class="meta-key">บันทึกช่วยจำ</span><span id="sum-note" class="meta-val">-</span></div>
+      </div>
+      <button class="close-btn" onclick="closeLiffWindow()">ปิดหน้าต่างกลับเข้าแชท</button>
+    </div>
+
+    <!-- 4. หน้าจอแจ้งเตือนข้อผิดพลาด -->
+    <div id="view-error" class="card state-box hidden">
+      <div class="error-icon">!</div>
+      <div class="state-title">ไม่สามารถโหลดข้อมูลได้</div>
+      <div id="error-msg" class="state-desc">กรุณาลองเปิดผ่านปุ่มในแชท LINE อีกครั้งครับ</div>
+      <button class="close-btn" onclick="closeLiffWindow()">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <script>
+    const LIFF_ID = '2013512863-ZNOuQOfv';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwfe_yqEVRb4wECKFy4NBKZYLnVGKeGZAHNyOVlxrkYNM6-HZW0qu80GYPj3H_lZg/exec';
+
+    let currentUserId = '';
+    let currentTxId = '';
+    let selectedCategory = '';
+
+    function showView(viewId) {
+      ['view-loading', 'view-form', 'view-success', 'view-error'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+    }
+
+    function showError(msg) {
+      document.getElementById('error-msg').textContent = msg;
+      showView('view-error');
+    }
+
+    function getTxParam() {
+      const params = new URLSearchParams(window.location.search);
+      let tx = params.get('tx');
+      if (!tx && params.get('liff.state')) {
+        const stateStr = params.get('liff.state');
+        const qIndex = stateStr.indexOf('?');
+        if (qIndex !== -1) {
+          tx = new URLSearchParams(stateStr.slice(qIndex)).get('tx');
+        }
+      }
+      return tx || '';
+    }
+
+    function formatSlipDate(raw) {
+      if (!raw) return '-';
+      const s = String(raw);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (isNaN(d.getTime())) return s;
+      return d.toLocaleDateString('th-TH', { timeZone: 'Asia/Bangkok', year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function renderCategories(categories) {
+      const grid = document.getElementById('cat-grid');
+      grid.innerHTML = '';
+      categories.forEach((cat, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-btn' + (idx === 0 ? ' active' : '');
+        btn.textContent = cat;
+        if (idx === 0) selectedCategory = cat;
+
+        btn.onclick = () => {
+          selectedCategory = cat;
+          document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    async function initApp() {
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
+
+        currentTxId = getTxParam();
+        if (!currentTxId) {
+          return showError('ไม่พบรหัสอ้างอิงสลิป (tx) กรุณากดเปิดจากปุ่มในการ์ดแชท LINE ครับ');
+        }
+
+        const profile = await liff.getProfile();
+        currentUserId = profile.userId;
+
+        const url = `${GAS_API_URL}?action=get_pending&tx=${encodeURIComponent(currentTxId)}&uid=${encodeURIComponent(currentUserId)}`;
+        const res = await fetch(url, { redirect: 'follow' });
+        const data = await res.json();
+
+        if (!data.ok) {
+          return showError(data.error || 'ไม่พบข้อมูลสลิปนี้ในระบบ');
+        }
+
+        const slip = data.slip;
+        if (slip.status === 'CONFIRMED') {
+          document.getElementById('success-title').textContent = 'รายการนี้ยืนยันไปแล้ว';
+          document.getElementById('sum-amount').textContent = '฿ ' + Number(slip.amount || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 });
+          document.getElementById('sum-cat').textContent = 'บันทึกใน Google Sheet แล้ว';
+          document.getElementById('sum-note').textContent = slip.receiver || '-';
+          return showView('view-success');
+        }
+
+        document.getElementById('input-amount').value = Number(slip.amount || 0).toFixed(2);
+        document.getElementById('meta-date').textContent = formatSlipDate(slip.slip_date);
+        document.getElementById('meta-bank').textContent = slip.bank_name || '-';
+        document.getElementById('meta-receiver').textContent = slip.receiver || '-';
+
+        renderCategories(data.categories || ['ต้นทุนสินค้า', 'ค่าอาหาร', 'ค่าเดินทาง', 'ค่าบิล/เช่า', 'ค่าการตลาด', 'อื่นๆ']);
+        showView('view-form');
+      } catch (err) {
+        showError('เกิดข้อผิดพลาดในการเชื่อมต่อ: ' + err.message);
+      }
+    }
+
+    async function submitConfirm() {
+      const amountVal = parseFloat(document.getElementById('input-amount').value);
+      const noteVal = document.getElementById('input-note').value.trim();
+
+      if (isNaN(amountVal) || amountVal < 0) {
+        alert('กรุณากรอกยอดเงินให้ถูกต้องครับ');
+        return;
+      }
+      if (!selectedCategory) {
+        alert('กรุณาเลือกหมวดหมู่รายจ่ายครับ');
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit');
+      btn.disabled = true;
+      btn.textContent = 'กำลังบันทึกลง Google Sheet...';
+
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'confirm_slip',
+            tx_id: currentTxId,
+            user_id: currentUserId,
+            amount: amountVal,
+            category: selectedCategory,
+            note: noteVal
+          })
+        });
+
+        const data = await res.json();
+        if (!data.ok) {
+          throw new Error(data.error || 'บันทึกไม่สำเร็จ');
+        }
+
+        document.getElementById('success-title').textContent = 'บันทึกเรียบร้อยแล้ว!';
+        document.getElementById('sum-amount').textContent = '฿ ' + amountVal.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+        document.getElementById('sum-cat').textContent = selectedCategory;
+        document.getElementById('sum-note').textContent = noteVal || '-';
+        showView('view-success');
+      } catch (err) {
+        alert('บันทึกไม่สำเร็จ: ' + err.message);
+        btn.disabled = false;
+        btn.textContent = 'บันทึกข้อมูลลง Google Sheet';
+      }
+    }
+
+    function closeLiffWindow() {
+      if (typeof liff !== 'undefined' && liff.isInClient()) {
+        liff.closeWindow();
+      } else {
+        window.close();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
