@@ -6,7 +6,7 @@
   <title>เก็บสลิป (KebSlip)</title>
   <link rel="preconnect" href="//fonts.googleapis.com" />
   <link rel="preconnect" href="//fonts.gstatic.com" crossorigin />
-  <link href="//fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="//[fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap)" rel="stylesheet" />
   <script src="//static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     :root {
@@ -33,6 +33,7 @@
       --card: #FFFFFF;
       --shadow-card: 0 12px 32px rgba(15, 42, 107, 0.08);
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -49,7 +50,7 @@
       max-width: 460px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 36px;
+      padding-bottom: 44px;
       position: relative;
     }
 
@@ -116,8 +117,27 @@
       border-radius: 20px;
       padding: 18px;
       box-shadow: var(--shadow-card);
-      border: 1px solid rgba(226, 232, 240, 0.8);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      animation: fadeSlideIn 0.24s var(--ease-spring);
     }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Skeleton Shimmer */
+    .skel {
+      background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.15s infinite linear;
+      border-radius: 10px;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skel-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .skel-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
     .top-meta {
       display: flex;
@@ -134,6 +154,7 @@
       font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
+      transition: all 0.2s var(--ease-spring);
     }
     .status-pending { background: var(--amber-100); color: var(--amber-700); }
     .status-confirmed { background: var(--green-50); color: var(--green-600); border: 1px solid #BBF7D0; }
@@ -168,9 +189,9 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.15s;
+      transition: transform 0.14s var(--ease-spring), background 0.15s;
     }
-    .btn-edit-pill:active { transform: scale(0.96); }
+    .btn-edit-pill:active { transform: scale(0.94); }
 
     .amount-editor {
       display: flex;
@@ -248,12 +269,18 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: all 0.18s var(--ease-spring);
     }
     .btn-manage.active { background: var(--blue-50); color: var(--navy-800); }
 
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    /* Smooth Chip Motion */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .chip {
       display: inline-flex;
       align-items: center;
@@ -267,9 +294,22 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
       box-shadow: var(--shadow-sm);
+      max-width: 240px;
+      overflow: hidden;
+      white-space: nowrap;
+      transition:
+        transform 0.22s var(--ease-spring),
+        opacity 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        max-width 0.22s var(--ease-spring),
+        padding 0.22s var(--ease-spring),
+        margin 0.22s var(--ease-spring);
     }
+    .chip:active { transform: scale(0.94); }
     .chip.main-active {
       background: linear-gradient(135deg, var(--navy-800), var(--blue-500));
       color: #fff;
@@ -283,20 +323,40 @@
       border-color: #FDBA74;
       font-weight: 600;
     }
+    .chip-pop {
+      animation: chipPopIn 0.24s var(--ease-spring);
+    }
+    @keyframes chipPopIn {
+      0% { opacity: 0; transform: scale(0.75); }
+      70% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .chip-removing {
+      opacity: 0 !important;
+      transform: scale(0.65) !important;
+      max-width: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      border-width: 0 !important;
+      margin: 0 -4px !important;
+      pointer-events: none;
+    }
     .chip-del {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: rgba(220, 38, 38, 0.12);
       color: var(--red-600);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       margin-left: 2px;
+      transition: transform 0.14s ease, background 0.14s ease;
     }
-    .chip.main-active .chip-del { background: rgba(255, 255, 255, 0.25); color: #fff; }
+    .chip-del:active { transform: scale(0.85); background: rgba(220, 38, 38, 0.26); }
+    .chip.main-active .chip-del { background: rgba(255, 255, 255, 0.26); color: #fff; }
 
     .divider { height: 1px; background: var(--slate-200); margin: 14px 0; }
 
@@ -309,23 +369,25 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      animation: fadeSlideIn 0.2s var(--ease-spring);
     }
     .inline-form { display: flex; gap: 6px; }
     .inline-form input {
       flex: 1;
       border: 1px solid var(--slate-300);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 10px;
       font-family: inherit;
       font-size: 13px;
       outline: none;
       background: #fff;
+      transition: border-color 0.15s;
     }
     .inline-form input:focus { border-color: var(--blue-600); }
     .inline-form button {
       border: none;
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 9px 13px;
       background: var(--navy-800);
       color: #fff;
       font-family: inherit;
@@ -333,7 +395,9 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.14s var(--ease-spring);
     }
+    .inline-form button:active { transform: scale(0.95); }
 
     .progress-card {
       background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%);
@@ -372,7 +436,7 @@
       border-radius: 999px;
       background: linear-gradient(90deg, var(--orange-500) 0%, var(--blue-600) 100%);
       width: 0%;
-      transition: width 0.35s ease;
+      transition: width 0.35s var(--ease-spring);
     }
     .prog-foot { display: flex; justify-content: space-between; font-size: 12px; color: var(--slate-500); }
     .prog-foot strong { color: var(--navy-900); }
@@ -410,9 +474,9 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28);
-      transition: transform 0.12s ease, opacity 0.15s;
+      transition: transform 0.14s var(--ease-spring), opacity 0.15s;
     }
-    .btn-primary-cta:active { transform: scale(0.985); }
+    .btn-primary-cta:active { transform: scale(0.975); }
     .btn-primary-cta:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .action-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -427,7 +491,10 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 6px 14px rgba(249, 115, 22, 0.24);
+      transition: transform 0.14s var(--ease-spring);
     }
+    .btn-orange:active { transform: scale(0.96); }
+
     .btn-danger-outline {
       border: 1.5px solid #FECACA;
       border-radius: 14px;
@@ -438,7 +505,16 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s var(--ease-spring);
     }
+    .btn-danger-outline.armed {
+      background: var(--red-600);
+      color: #fff;
+      border-color: var(--red-600);
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28);
+    }
+    .btn-danger-outline:active { transform: scale(0.96); }
+
     .btn-secondary-full {
       width: 100%;
       border: 1.5px solid var(--slate-300);
@@ -453,9 +529,13 @@
       text-align: center;
       text-decoration: none;
       display: block;
+      transition: transform 0.14s var(--ease-spring), opacity 0.15s;
     }
+    .btn-secondary-full:active { transform: scale(0.98); }
+    .btn-secondary-full:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .month-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    /* Summary View */
+    .month-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .month-btn {
       width: 36px;
       height: 36px;
@@ -466,8 +546,12 @@
       font-weight: 700;
       color: var(--navy-800);
       cursor: pointer;
+      transition: transform 0.14s var(--ease-spring);
     }
+    .month-btn:active { transform: scale(0.9); }
+    .month-center { text-align: center; }
     .month-label { font-size: 15px; font-weight: 700; color: var(--navy-900); }
+    .month-sync { font-size: 11px; color: var(--blue-600); min-height: 15px; }
 
     .sum-hero {
       display: flex;
@@ -493,6 +577,7 @@
       align-items: center;
       justify-content: center;
       background: var(--slate-200);
+      transition: background 0.35s ease;
     }
     .donut-hole {
       width: 112px;
@@ -525,20 +610,11 @@
     .sum-item-right { text-align: right; font-size: 13px; font-weight: 700; color: var(--navy-900); }
     .sum-item-pct { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-left: 4px; }
     .mini-bar { height: 6px; background: var(--slate-100); border-radius: 999px; overflow: hidden; }
-    .mini-bar-fill { height: 100%; border-radius: 999px; }
+    .mini-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s var(--ease-spring); }
 
-    .loading-card { text-align: center; padding: 40px 20px; }
-    .spinner {
-      width: 38px;
-      height: 38px;
-      border: 3.5px solid #DBEAFE;
-      border-top-color: var(--blue-600);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      margin: 0 auto 12px;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-card { text-align: center; padding: 36px 20px; }
 
+    /* Optimistic Success Modal + Live Sync Pill */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -555,17 +631,41 @@
       max-width: 440px;
       background: #fff;
       border-radius: 24px;
-      padding: 24px 20px 20px;
+      padding: 22px 20px 20px;
       text-align: center;
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
-      animation: slideUp 0.22s ease;
+      animation: slideUp 0.24s var(--ease-spring);
     }
-    @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .modal-mascot { width: 84px; height: 84px; object-fit: contain; margin: 0 auto 8px; }
+    @keyframes slideUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-mascot { width: 80px; height: 80px; object-fit: contain; margin: 0 auto 6px; }
     .modal-title { font-size: 18px; font-weight: 700; color: var(--green-600); margin: 0 0 6px; }
     .modal-amt { font-size: 28px; font-weight: 700; color: var(--navy-900); margin-bottom: 6px; }
-    .modal-desc { font-size: 13px; color: var(--slate-500); margin-bottom: 18px; line-height: 1.5; }
+    .modal-desc { font-size: 13px; color: var(--slate-500); margin-bottom: 12px; line-height: 1.5; }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      transition: all 0.22s ease;
+    }
+    .sync-pill.syncing { background: var(--blue-50); color: var(--blue-600); }
+    .sync-pill.synced { background: var(--green-50); color: var(--green-600); border: 1px solid #BBF7D0; }
+    .sync-pill.error { background: var(--red-50); color: var(--red-600); border: 1px solid #FECACA; }
+    .mini-dot-spin {
+      width: 12px;
+      height: 12px;
+      border: 2px solid #93C5FD;
+      border-top-color: var(--blue-600);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* Interactive Toast with Undo */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -575,12 +675,31 @@
       color: #fff;
       font-size: 13px;
       font-weight: 500;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
       z-index: 60;
-      max-width: 90%;
-      text-align: center;
+      max-width: 92%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: toastIn 0.22s var(--ease-spring);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-undo-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FDBA74;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .hidden { display: none !important; }
@@ -597,15 +716,30 @@
             <div class="brand-sub">ระบบจัดการรายจ่ายอัจฉริยะ</div>
           </div>
         </div>
-        <span class="ver-pill">V3.6</span>
+        <span class="ver-pill">V4.0</span>
       </div>
     </header>
 
     <main class="main-container">
-      <!-- Loading -->
-      <section id="viewLoading" class="card loading-card">
-        <div class="spinner"></div>
-        <div style="font-size:14px; font-weight:600; color:#334155;">กำลังโหลดข้อมูลสลิป...</div>
+      <!-- Skeleton Loading -->
+      <section id="viewLoading" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card">
+          <div class="skel-row">
+            <div class="skel" style="width:120px; height:24px; border-radius:999px;"></div>
+            <div class="skel" style="width:86px; height:16px;"></div>
+          </div>
+          <div class="skel" style="width:180px; height:36px; margin-bottom:16px;"></div>
+          <div class="skel" style="width:100%; height:64px; border-radius:14px;"></div>
+        </div>
+        <div class="card">
+          <div class="skel" style="width:110px; height:16px; margin-bottom:12px;"></div>
+          <div class="skel-chips">
+            <div class="skel" style="width:96px; height:34px; border-radius:999px;"></div>
+            <div class="skel" style="width:88px; height:34px; border-radius:999px;"></div>
+            <div class="skel" style="width:108px; height:34px; border-radius:999px;"></div>
+            <div class="skel" style="width:92px; height:34px; border-radius:999px;"></div>
+          </div>
+        </div>
       </section>
 
       <!-- Error / Empty -->
@@ -665,7 +799,7 @@
           <div id="wrapSubCats" class="chip-wrap"></div>
 
           <div id="boxManageCats" class="manage-box hidden">
-            <div style="font-size:12px; font-weight:600; color:#334155;">เพิ่มหมวดหมู่ใหม่ (กด × บนป้ายเพื่อลบ)</div>
+            <div style="font-size:12px; font-weight:600; color:#334155;">เพิ่ม/ลบได้ทันที (แตะ × เพื่อลบแบบมีปุ่มเลิกทำ)</div>
             <div class="inline-form">
               <input id="inpNewMain" type="text" placeholder="ชื่อหมวดหลักใหม่ (เช่น รถ 726512)" />
               <button id="btnAddMain" type="button">+ หมวดหลัก</button>
@@ -710,7 +844,10 @@
         <div class="card">
           <div class="month-nav">
             <button id="btnPrevMonth" class="month-btn" type="button">‹</button>
-            <div id="txtMonthLabel" class="month-label">-</div>
+            <div class="month-center">
+              <div id="txtMonthLabel" class="month-label">-</div>
+              <div id="txtMonthSync" class="month-sync"></div>
+            </div>
             <button id="btnNextMonth" class="month-btn" type="button">›</button>
           </div>
 
@@ -741,14 +878,19 @@
     </main>
   </div>
 
-  <!-- Success Modal -->
+  <!-- Optimistic Success Modal -->
   <div id="modalSuccess" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <img id="imgSuccessMascot" class="modal-mascot" src="./assets/mascot-success.png" alt="บันทึกสำเร็จ" onerror="this.style.display='none'" />
-      <h2 class="modal-title">บันทึกสลิปเรียบร้อย ✓</h2>
+      <h2 id="txtModalTitle" class="modal-title">บันทึกสลิปเรียบร้อย ✓</h2>
       <div id="txtModalAmt" class="modal-amt">฿ 0.00</div>
       <div id="txtModalDesc" class="modal-desc">-</div>
+      <div id="pillSyncStatus" class="sync-pill syncing">
+        <span class="mini-dot-spin"></span>
+        <span>กำลังซิงก์ลง Google Sheet...</span>
+      </div>
       <div class="action-stack">
+        <button id="btnModalRetry" class="btn-primary-cta hidden" type="button">ลองซิงก์ใหม่อีกครั้ง</button>
         <button id="btnModalSummary" class="btn-orange" type="button">ดูสรุปสัดส่วน % เดือนนี้</button>
         <a id="btnModalSheet" class="btn-secondary-full hidden" href="#" target="_blank" rel="noopener">เปิด Google Sheet ↗</a>
         <button id="btnModalClose" class="btn-secondary-full" type="button">ปิดหน้าต่างนี้</button>
@@ -756,11 +898,14 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden">
+    <span id="toastText"></span>
+    <button id="toastUndoBtn" class="toast-undo-btn hidden" type="button">เลิกทำ</button>
+  </div>
 
   <script>
     const HTTPS = 'https:' + '//';
-    const GAS_API_URL = HTTPS + 'script.google.com/macros/s/AKfycbwfe_yqEVRb4wECKFy4NBKZYLnVGKeGZAHNyOVlxrkYNM6-HZW0qu80GYPj3H_lZg/exec';
+    const GAS_API_URL = HTTPS + '[script.google.com/macros/s/AKfycbwfe_yqEVRb4wECKFy4NBKZYLnVGKeGZAHNyOVlxrkYNM6-HZW0qu80GYPj3H_lZg/exec](https://script.google.com/macros/s/AKfycbwfe_yqEVRb4wECKFy4NBKZYLnVGKeGZAHNyOVlxrkYNM6-HZW0qu80GYPj3H_lZg/exec)';
     const CHART_COLORS = ['#1D4ED8', '#F97316', '#16A34A', '#7C3AED', '#0EA5E9', '#EC4899', '#EAB308', '#14B8A6'];
     const THAI_MONTHS_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
     const THAI_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -781,7 +926,6 @@
           if (k !== 'liff.state' && v !== '') merged[k] = v;
         }
       };
-
       const rawSearch = new URLSearchParams(window.location.search);
       let liffState = rawSearch.get('liff.state');
       if (liffState) {
@@ -790,9 +934,7 @@
             const dec = decodeURIComponent(liffState);
             if (dec === liffState) break;
             liffState = dec;
-          } catch (_) {
-            break;
-          }
+          } catch (_) { break; }
         }
         mergeFrom(liffState);
       }
@@ -807,6 +949,19 @@
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
+
+    // LocalStorage fast cache helpers
+    const localCache = {
+      get(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+      }
+    };
 
     const entry = parseEntryParams();
     const state = {
@@ -825,7 +980,10 @@
       manageMode: false,
       saved: false,
       spreadsheetUrl: '',
-      busy: false
+      syncingSave: false,
+      cancelArmedTimer: null,
+      pendingDelete: null, // { timer, commitFn, undoFn }
+      summaryReqSeq: 0
     };
 
     const el = (id) => document.getElementById(id);
@@ -870,13 +1028,32 @@
       return '🏷️';
     }
 
+    function cloneCats(cats) {
+      return (cats || []).map(c => ({ main: c.main, subs: (c.subs || []).slice() }));
+    }
+
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, undoCallback, durationMs) {
       const t = el('toast');
-      t.textContent = msg;
+      const txt = el('toastText');
+      const undoBtn = el('toastUndoBtn');
+      txt.textContent = msg;
+
+      if (typeof undoCallback === 'function') {
+        undoBtn.classList.remove('hidden');
+        undoBtn.onclick = () => {
+          clearTimeout(toastTimer);
+          t.classList.add('hidden');
+          undoCallback();
+        };
+      } else {
+        undoBtn.classList.add('hidden');
+        undoBtn.onclick = null;
+      }
+
       t.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), durationMs || 2600);
     }
 
     function switchSection(sectionId) {
@@ -930,6 +1107,16 @@
       }
     }
 
+    // Flush any pending Undo-delayed delete immediately before another mutation/save
+    function flushPendingDelete() {
+      if (state.pendingDelete) {
+        const pd = state.pendingDelete;
+        state.pendingDelete = null;
+        clearTimeout(pd.timer);
+        pd.commitFn();
+      }
+    }
+
     function renderConfirmView() {
       const slip = state.slip;
       if (!slip) return;
@@ -969,21 +1156,13 @@
 
       el('inpNote').value = slip.note || '';
 
-      renderCategories();
+      renderAllCategoryChips();
       renderLiveProgress();
       switchSection('viewConfirm');
     }
 
-    function renderCategories() {
-      const mainWrap = el('wrapMainCats');
-      const subWrap = el('wrapSubCats');
-
-      if (!state.categories.length) {
-        mainWrap.innerHTML = '<span style="font-size:12px;color:#64748B;">ไม่พบหมวดหมู่</span>';
-        subWrap.innerHTML = '';
-        return;
-      }
-
+    function ensureValidSelection() {
+      if (!state.categories.length) return null;
       let activeObj = state.categories.find(c => c.main === state.selectedMain);
       if (!activeObj) {
         activeObj = state.categories[0];
@@ -992,16 +1171,55 @@
       if (!activeObj.subs.includes(state.selectedSub)) {
         state.selectedSub = activeObj.subs[0] || 'อื่นๆ';
       }
-
       el('txtSelectedPair').textContent = `${state.selectedMain} › ${state.selectedSub}`;
+      return activeObj;
+    }
+
+    // Targeted selection update without rebuilding main chips (Zero flicker)
+    function updateActiveChipStylesOnly() {
+      const activeObj = ensureValidSelection();
+      if (!activeObj) return;
+      el('wrapMainCats').querySelectorAll('.chip').forEach(btn => {
+        const isActive = btn.dataset.main === state.selectedMain;
+        btn.classList.toggle('main-active', isActive);
+        const check = btn.querySelector('.chip-check');
+        if (check) check.classList.toggle('hidden', !isActive);
+      });
+      renderSubCategoryChips(activeObj);
+      renderLiveProgress();
+    }
+
+    function updateActiveSubStyleOnly() {
+      ensureValidSelection();
+      el('wrapSubCats').querySelectorAll('.chip').forEach(btn => {
+        const isActive = btn.dataset.sub === state.selectedSub;
+        btn.classList.toggle('sub-active', isActive);
+        const check = btn.querySelector('.chip-check');
+        if (check) check.classList.toggle('hidden', !isActive);
+      });
+    }
+
+    function renderAllCategoryChips(popMainName, popSubName) {
+      const mainWrap = el('wrapMainCats');
+      const activeObj = ensureValidSelection();
+
+      if (!activeObj) {
+        mainWrap.innerHTML = '<span style="font-size:12px;color:#64748B;">ไม่พบหมวดหมู่</span>';
+        el('wrapSubCats').innerHTML = '';
+        return;
+      }
 
       mainWrap.innerHTML = '';
       state.categories.forEach(cat => {
         const isActive = cat.main === state.selectedMain;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `chip ${isActive ? 'main-active' : ''}`;
-        btn.innerHTML = `<span>${pickCatIcon(cat.main)}</span><span>${esc(cat.main)}</span>${isActive ? '<span>✓</span>' : ''}`;
+        btn.dataset.main = cat.main;
+        btn.className = `chip ${isActive ? 'main-active' : ''} ${popMainName === cat.main ? 'chip-pop' : ''}`;
+        btn.innerHTML =
+          `<span>${pickCatIcon(cat.main)}</span>` +
+          `<span>${esc(cat.main)}</span>` +
+          `<span class="chip-check ${isActive ? '' : 'hidden'}">✓</span>`;
 
         if (state.manageMode && state.categories.length > 1) {
           const del = document.createElement('span');
@@ -1009,52 +1227,63 @@
           del.textContent = '×';
           del.addEventListener('click', (ev) => {
             ev.stopPropagation();
-            deleteMainCategory(cat.main);
+            optimisticDeleteMainCategory(cat.main, btn);
           });
           btn.appendChild(del);
         }
 
         btn.addEventListener('click', () => {
+          if (state.selectedMain === cat.main) return;
           state.selectedMain = cat.main;
           state.selectedSub = cat.subs[0] || 'อื่นๆ';
-          renderCategories();
-          renderLiveProgress();
+          updateActiveChipStylesOnly();
         });
         mainWrap.appendChild(btn);
       });
 
-      subWrap.innerHTML = '';
-      (activeObj.subs || ['อื่นๆ']).forEach(sub => {
-        const isActive = sub === state.selectedSub;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `chip ${isActive ? 'sub-active' : ''}`;
-        btn.innerHTML = `<span>${esc(sub)}</span>${isActive ? '<span>✓</span>' : ''}`;
-
-        if (state.manageMode && activeObj.subs.length > 1) {
-          const del = document.createElement('span');
-          del.className = 'chip-del';
-          del.textContent = '×';
-          del.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            deleteSubCategory(activeObj.main, sub);
-          });
-          btn.appendChild(del);
-        }
-
-        btn.addEventListener('click', () => {
-          state.selectedSub = sub;
-          renderCategories();
-        });
-        subWrap.appendChild(btn);
-      });
+      renderSubCategoryChips(activeObj, popSubName);
 
       el('boxManageCats').classList.toggle('hidden', !state.manageMode);
       el('btnToggleManage').classList.toggle('active', state.manageMode);
       el('btnToggleManage').textContent = state.manageMode ? '✓ เสร็จสิ้น' : '⚙ จัดการหมวด';
     }
 
-    function renderLiveProgress() {
+    function renderSubCategoryChips(activeObj, popSubName) {
+      const subWrap = el('wrapSubCats');
+      subWrap.innerHTML = '';
+      const subs = (activeObj && activeObj.subs && activeObj.subs.length) ? activeObj.subs : ['อื่นๆ'];
+
+      subs.forEach(sub => {
+        const isActive = sub === state.selectedSub;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.sub = sub;
+        btn.className = `chip ${isActive ? 'sub-active' : ''} ${popSubName === sub ? 'chip-pop' : ''}`;
+        btn.innerHTML =
+          `<span>${esc(sub)}</span>` +
+          `<span class="chip-check ${isActive ? '' : 'hidden'}">✓</span>`;
+
+        if (state.manageMode && subs.length > 1) {
+          const del = document.createElement('span');
+          del.className = 'chip-del';
+          del.textContent = '×';
+          del.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            optimisticDeleteSubCategory(activeObj.main, sub, btn);
+          });
+          btn.appendChild(del);
+        }
+
+        btn.addEventListener('click', () => {
+          if (state.selectedSub === sub) return;
+          state.selectedSub = sub;
+          updateActiveSubStyleOnly();
+        });
+        subWrap.appendChild(btn);
+      });
+    }
+
+    function computeOptimisticProgress() {
       const sum = state.summary || { totalAmount: 0, categories: [] };
       const existingItem = (sum.categories || []).find(c => c.category === state.selectedMain);
       let catTotal = existingItem ? Number(existingItem.amount || 0) : 0;
@@ -1077,8 +1306,12 @@
       }
 
       const pct = monthTotal > 0 ? Math.min(100, (catTotal / monthTotal) * 100) : 0;
-      const monthShort = formatThaiMonth(state.monthKey, true);
+      return { catTotal, monthTotal, pct };
+    }
 
+    function renderLiveProgress() {
+      const { catTotal, monthTotal, pct } = computeOptimisticProgress();
+      const monthShort = formatThaiMonth(state.monthKey, true);
       el('txtProgTitle').textContent = `สะสมหมวด ${state.selectedMain} (${monthShort})`;
       el('txtProgPct').textContent = `${pct.toFixed(1)}% ของเดือนนี้`;
       el('barProgFill').style.width = `${pct.toFixed(1)}%`;
@@ -1086,29 +1319,413 @@
       el('txtProgMonthAmt').textContent = `฿ ${formatBaht(monthTotal)}`;
     }
 
+    // ==========================================
+    // OPTIMISTIC CATEGORY CRUD (0.05s UI + SMOOTH UNDO)
+    // ==========================================
+
+    function optimisticAddMainCategory() {
+      const name = el('inpNewMain').value.trim();
+      if (!name) return;
+      flushPendingDelete();
+
+      if (state.categories.some(c => c.main === name)) {
+        state.selectedMain = name;
+        el('inpNewMain').value = '';
+        updateActiveChipStylesOnly();
+        showToast(`เลือกหมวด "${name}" ที่มีอยู่แล้ว`);
+        return;
+      }
+
+      const snapshot = {
+        categories: cloneCats(state.categories),
+        selectedMain: state.selectedMain,
+        selectedSub: state.selectedSub
+      };
+
+      state.categories.push({ main: name, subs: ['อื่นๆ'] });
+      state.selectedMain = name;
+      state.selectedSub = 'อื่นๆ';
+      el('inpNewMain').value = '';
+      localCache.set(`kb_cats_${state.userId}`, state.categories);
+
+      renderAllCategoryChips(name, null);
+      renderLiveProgress();
+      showToast(`เพิ่มหมวด "${name}" แล้ว`);
+
+      apiPost({ action: 'addMainCategory', userId: state.userId, mainCategory: name, subCategory: 'อื่นๆ' })
+        .then(res => {
+          if (!res.ok) throw new Error(res.error || 'ADD_FAILED');
+          localCache.set(`kb_cats_${state.userId}`, res.categories || state.categories);
+        })
+        .catch(err => {
+          state.categories = snapshot.categories;
+          state.selectedMain = snapshot.selectedMain;
+          state.selectedSub = snapshot.selectedSub;
+          localCache.set(`kb_cats_${state.userId}`, state.categories);
+          renderAllCategoryChips();
+          renderLiveProgress();
+          showToast('เพิ่มหมวดไม่สำเร็จ: ' + (err.message || err));
+        });
+    }
+
+    function optimisticDeleteMainCategory(mainName, chipEl) {
+      if (state.categories.length <= 1) {
+        showToast('ต้องเหลือหมวดหลักอย่างน้อย 1 หมวดครับ');
+        return;
+      }
+      flushPendingDelete();
+
+      const snapshot = {
+        categories: cloneCats(state.categories),
+        selectedMain: state.selectedMain,
+        selectedSub: state.selectedSub
+      };
+
+      // Smooth collapse animation before DOM removal
+      if (chipEl) chipEl.classList.add('chip-removing');
+
+      setTimeout(() => {
+        state.categories = state.categories.filter(c => c.main !== mainName);
+        if (state.selectedMain === mainName && state.categories.length) {
+          state.selectedMain = state.categories[0].main;
+          state.selectedSub = state.categories[0].subs[0] || 'อื่นๆ';
+        }
+        localCache.set(`kb_cats_${state.userId}`, state.categories);
+        renderAllCategoryChips();
+        renderLiveProgress();
+
+        const commitFn = () => {
+          apiPost({ action: 'deleteMainCategory', userId: state.userId, mainCategory: mainName })
+            .then(res => {
+              if (!res.ok) throw new Error(res.error || 'DELETE_FAILED');
+              if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+            })
+            .catch(err => {
+              state.categories = snapshot.categories;
+              state.selectedMain = snapshot.selectedMain;
+              state.selectedSub = snapshot.selectedSub;
+              localCache.set(`kb_cats_${state.userId}`, state.categories);
+              renderAllCategoryChips(mainName, null);
+              renderLiveProgress();
+              showToast('ลบหมวดไม่สำเร็จ: ' + (err.message || err));
+            });
+        };
+
+        const undoFn = () => {
+          if (state.pendingDelete) {
+            clearTimeout(state.pendingDelete.timer);
+            state.pendingDelete = null;
+          }
+          state.categories = snapshot.categories;
+          state.selectedMain = snapshot.selectedMain;
+          state.selectedSub = snapshot.selectedSub;
+          localCache.set(`kb_cats_${state.userId}`, state.categories);
+          renderAllCategoryChips(mainName, null);
+          renderLiveProgress();
+          showToast(`กู้คืนหมวด "${mainName}" แล้ว`);
+        };
+
+        const timer = setTimeout(() => {
+          state.pendingDelete = null;
+          commitFn();
+        }, 3200);
+
+        state.pendingDelete = { timer, commitFn, undoFn };
+        showToast(`ลบหมวด "${mainName}" แล้ว`, undoFn, 3200);
+      }, 210);
+    }
+
+    function optimisticAddSubCategory() {
+      const name = el('inpNewSub').value.trim();
+      const targetMain = state.selectedMain;
+      if (!name || !targetMain) return;
+      flushPendingDelete();
+
+      const catObj = state.categories.find(c => c.main === targetMain);
+      if (!catObj) return;
+      if (catObj.subs.includes(name)) {
+        state.selectedSub = name;
+        el('inpNewSub').value = '';
+        updateActiveSubStyleOnly();
+        return;
+      }
+
+      const snapshot = {
+        categories: cloneCats(state.categories),
+        selectedSub: state.selectedSub
+      };
+
+      catObj.subs.push(name);
+      state.selectedSub = name;
+      el('inpNewSub').value = '';
+      localCache.set(`kb_cats_${state.userId}`, state.categories);
+
+      renderSubCategoryChips(catObj, name);
+      ensureValidSelection();
+      showToast(`เพิ่มหมวดย่อย "${name}" แล้ว`);
+
+      apiPost({ action: 'addSubCategory', userId: state.userId, mainCategory: targetMain, subCategory: name })
+        .then(res => {
+          if (!res.ok) throw new Error(res.error || 'ADD_SUB_FAILED');
+          localCache.set(`kb_cats_${state.userId}`, res.categories || state.categories);
+        })
+        .catch(err => {
+          state.categories = snapshot.categories;
+          state.selectedSub = snapshot.selectedSub;
+          localCache.set(`kb_cats_${state.userId}`, state.categories);
+          renderAllCategoryChips();
+          showToast('เพิ่มหมวดย่อยไม่สำเร็จ: ' + (err.message || err));
+        });
+    }
+
+    function optimisticDeleteSubCategory(mainName, subName, chipEl) {
+      const catObj = state.categories.find(c => c.main === mainName);
+      if (!catObj || catObj.subs.length <= 1) return;
+      flushPendingDelete();
+
+      const snapshot = {
+        categories: cloneCats(state.categories),
+        selectedSub: state.selectedSub
+      };
+
+      if (chipEl) chipEl.classList.add('chip-removing');
+
+      setTimeout(() => {
+        const target = state.categories.find(c => c.main === mainName);
+        if (target) {
+          target.subs = target.subs.filter(s => s !== subName);
+          if (!target.subs.length) target.subs.push('อื่นๆ');
+          if (state.selectedMain === mainName && state.selectedSub === subName) {
+            state.selectedSub = target.subs[0];
+          }
+        }
+        localCache.set(`kb_cats_${state.userId}`, state.categories);
+        renderAllCategoryChips();
+
+        const commitFn = () => {
+          apiPost({ action: 'deleteSubCategory', userId: state.userId, mainCategory: mainName, subCategory: subName })
+            .then(res => {
+              if (!res.ok) throw new Error(res.error || 'DELETE_SUB_FAILED');
+              if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+            })
+            .catch(err => {
+              state.categories = snapshot.categories;
+              state.selectedSub = snapshot.selectedSub;
+              localCache.set(`kb_cats_${state.userId}`, state.categories);
+              renderAllCategoryChips(null, subName);
+              showToast('ลบหมวดย่อยไม่สำเร็จ: ' + (err.message || err));
+            });
+        };
+
+        const undoFn = () => {
+          if (state.pendingDelete) {
+            clearTimeout(state.pendingDelete.timer);
+            state.pendingDelete = null;
+          }
+          state.categories = snapshot.categories;
+          state.selectedSub = snapshot.selectedSub;
+          localCache.set(`kb_cats_${state.userId}`, state.categories);
+          renderAllCategoryChips(null, subName);
+          showToast(`กู้คืนหมวดย่อย "${subName}" แล้ว`);
+        };
+
+        const timer = setTimeout(() => {
+          state.pendingDelete = null;
+          commitFn();
+        }, 3200);
+
+        state.pendingDelete = { timer, commitFn, undoFn };
+        showToast(`ลบ "${subName}" แล้ว`, undoFn, 3200);
+      }, 210);
+    }
+
+    // ==========================================
+    // OPTIMISTIC SAVE SLIP & 2-TAP CANCEL
+    // ==========================================
+
+    function setModalSyncState(mode, errText) {
+      const pill = el('pillSyncStatus');
+      const closeBtn = el('btnModalClose');
+      const retryBtn = el('btnModalRetry');
+
+      pill.className = `sync-pill ${mode}`;
+      if (mode === 'syncing') {
+        pill.innerHTML = '<span class="mini-dot-spin"></span><span>กำลังซิงก์ลง Google Sheet...</span>';
+        closeBtn.disabled = true;
+        closeBtn.textContent = 'รอซิงก์สักครู่...';
+        retryBtn.classList.add('hidden');
+      } else if (mode === 'synced') {
+        pill.innerHTML = '<span>✓ บันทึกลง Google Sheet เรียบร้อยแล้ว</span>';
+        closeBtn.disabled = false;
+        closeBtn.textContent = 'ปิดหน้าต่างนี้';
+        retryBtn.classList.add('hidden');
+      } else {
+        pill.innerHTML = `<span>⚠ ซิงก์ไม่สำเร็จ: ${esc(errText || 'ลองใหม่อีกครั้ง')}</span>`;
+        closeBtn.disabled = false;
+        closeBtn.textContent = 'กลับไปตรวจสอบ';
+        retryBtn.classList.remove('hidden');
+      }
+    }
+
+    async function saveSlip() {
+      if (state.syncingSave) return;
+      flushPendingDelete();
+
+      if (!Number.isFinite(state.amount) || state.amount <= 0) {
+        showToast('กรุณากด "แก้ไขยอด" เพื่อใส่ยอดเงินมากกว่า 0 บาท');
+        el('boxAmountDisplay').classList.add('hidden');
+        el('boxAmountEditor').classList.remove('hidden');
+        el('inpAmount').focus();
+        return;
+      }
+
+      const payload = {
+        action: 'saveSlip',
+        txId: state.txId,
+        userId: state.userId,
+        amount: state.amount,
+        mainCategory: state.selectedMain,
+        subCategory: state.selectedSub,
+        note: el('inpNote').value.trim(),
+        merchant: state.slip.merchant,
+        bank: state.slip.bank,
+        slipDate: state.slip.slip_date,
+        slipTime: state.slip.slip_time
+      };
+
+      // Optimistically display Success Modal immediately (0ms perceived lag)
+      const opt = computeOptimisticProgress();
+      el('txtModalAmt').textContent = `฿ ${formatBaht(payload.amount)}`;
+      el('txtModalDesc').innerHTML =
+        `หมวด <strong>${esc(payload.mainCategory)} › ${esc(payload.subCategory)}</strong><br>` +
+        `สะสมหมวดนี้ ฿ ${formatBaht(opt.catTotal)} (${opt.pct.toFixed(1)}% ของเดือน)`;
+
+      const modalSheet = el('btnModalSheet');
+      if (state.spreadsheetUrl) {
+        modalSheet.href = state.spreadsheetUrl;
+        modalSheet.classList.remove('hidden');
+      } else {
+        modalSheet.classList.add('hidden');
+      }
+
+      state.syncingSave = true;
+      setModalSyncState('syncing');
+      el('modalSuccess').classList.remove('hidden');
+
+      try {
+        const res = await apiPost(payload);
+        if (!res.ok) throw new Error(res.error || 'SAVE_FAILED');
+
+        state.slip = res.slip;
+        state.summary = res.summary;
+        state.saved = true;
+        if (res.spreadsheetUrl) {
+          state.spreadsheetUrl = stripMarkdownUrl(res.spreadsheetUrl);
+          modalSheet.href = state.spreadsheetUrl;
+          modalSheet.classList.remove('hidden');
+        }
+        if (res.summary) {
+          localCache.set(`kb_sum_${state.userId}_${state.monthKey}`, res.summary);
+        }
+
+        const cs = res.categorySummary || {};
+        el('txtModalAmt').textContent = `฿ ${formatBaht(res.slip.amount)}`;
+        el('txtModalDesc').innerHTML =
+          `หมวด <strong>${esc(res.slip.main_category)} › ${esc(res.slip.sub_category)}</strong><br>` +
+          `สะสมหมวดนี้ ฿ ${formatBaht(cs.categoryTotal || res.slip.amount)} (${Number(cs.percentage || 0).toFixed(1)}% ของเดือน)`;
+
+        renderConfirmView();
+        setModalSyncState('synced');
+      } catch (err) {
+        setModalSyncState('error', err.message || String(err));
+      } finally {
+        state.syncingSave = false;
+      }
+    }
+
+    function handleCancelSlipTap() {
+      if (!state.txId) return;
+      const btn = el('btnCancelSlip');
+
+      if (!btn.classList.contains('armed')) {
+        btn.classList.add('armed');
+        btn.textContent = 'แตะอีกครั้งเพื่อยืนยัน';
+        clearTimeout(state.cancelArmedTimer);
+        state.cancelArmedTimer = setTimeout(() => {
+          btn.classList.remove('armed');
+          btn.textContent = 'ยกเลิกรายการ';
+        }, 3500);
+        return;
+      }
+
+      clearTimeout(state.cancelArmedTimer);
+      btn.classList.remove('armed');
+      btn.textContent = 'ยกเลิกรายการ';
+
+      const prevStatus = state.slip.status;
+      state.slip.status = 'CANCELLED';
+      renderConfirmView();
+      showToast('ยกเลิกรายการเรียบร้อยแล้ว');
+
+      apiPost({ action: 'cancelSlip', txId: state.txId, userId: state.userId })
+        .then(res => {
+          if (!res.ok) throw new Error(res.error || 'CANCEL_FAILED');
+          localCache.set(`kb_sum_${state.userId}_${state.monthKey}`, null);
+        })
+        .catch(err => {
+          state.slip.status = prevStatus;
+          renderConfirmView();
+          showToast('ยกเลิกไม่สำเร็จ: ' + (err.message || err));
+        });
+    }
+
+    // ==========================================
+    // INSTANT-CACHE MONTHLY SUMMARY
+    // ==========================================
+
     async function loadAndRenderSummary(monthKey) {
+      flushPendingDelete();
       state.monthKey = monthKey || state.monthKey || getCurrentMonthKeyLocal();
-      switchSection('viewLoading');
+      const reqId = ++state.summaryReqSeq;
+      const cacheKey = `kb_sum_${state.userId}_${state.monthKey}`;
+      const cached = localCache.get(cacheKey);
+
+      if (cached) {
+        state.summary = cached;
+        renderSummaryView('กำลังอัปเดตข้อมูลล่าสุด...');
+      } else {
+        switchSection('viewLoading');
+      }
+
       try {
         const res = await apiGet({
           action: 'getMonthlySummary',
           userId: state.userId,
           month: state.monthKey
         });
+        if (reqId !== state.summaryReqSeq) return;
         if (!res.ok) throw new Error(res.error || 'โหลดสรุปไม่สำเร็จ');
 
         state.summary = res.summary;
+        localCache.set(cacheKey, res.summary);
         if (res.spreadsheetUrl) state.spreadsheetUrl = stripMarkdownUrl(res.spreadsheetUrl);
         applyAssets(res.assets);
-        renderSummaryView();
+        renderSummaryView('');
       } catch (err) {
-        showErrorState('โหลดสรุปรายเดือนไม่สำเร็จ', err.message || String(err));
+        if (reqId !== state.summaryReqSeq) return;
+        if (cached) {
+          el('txtMonthSync').textContent = '';
+          showToast('แสดงข้อมูลล่าสุดจากแคช (เชื่อมต่อไม่สำเร็จ)');
+        } else {
+          showErrorState('โหลดสรุปรายเดือนไม่สำเร็จ', err.message || String(err));
+        }
       }
     }
 
-    function renderSummaryView() {
+    function renderSummaryView(syncNote) {
       const sum = state.summary || { totalAmount: 0, totalCount: 0, categories: [] };
       el('txtMonthLabel').textContent = formatThaiMonth(state.monthKey, false);
+      el('txtMonthSync').textContent = syncNote || '';
       el('txtSumTotal').textContent = `฿ ${formatBaht(sum.totalAmount)}`;
       el('txtSumCount').textContent = `บันทึกแล้ว ${sum.totalCount || 0} รายการ`;
       el('txtDonutVal').textContent = `฿ ${Math.round(sum.totalAmount || 0).toLocaleString('th-TH')}`;
@@ -1165,170 +1782,6 @@
       switchSection('viewSummary');
     }
 
-    async function saveSlip() {
-      if (state.busy) return;
-      if (!Number.isFinite(state.amount) || state.amount <= 0) {
-        showToast('กรุณากด "แก้ไขยอด" เพื่อใส่ยอดเงินมากกว่า 0 บาท');
-        el('boxAmountDisplay').classList.add('hidden');
-        el('boxAmountEditor').classList.remove('hidden');
-        el('inpAmount').focus();
-        return;
-      }
-
-      state.busy = true;
-      const btn = el('btnSaveSlip');
-      const oldText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'กำลังบันทึกข้อมูล...';
-
-      try {
-        const res = await apiPost({
-          action: 'saveSlip',
-          txId: state.txId,
-          userId: state.userId,
-          amount: state.amount,
-          mainCategory: state.selectedMain,
-          subCategory: state.selectedSub,
-          note: el('inpNote').value.trim(),
-          merchant: state.slip.merchant,
-          bank: state.slip.bank,
-          slipDate: state.slip.slip_date,
-          slipTime: state.slip.slip_time
-        });
-
-        if (!res.ok) throw new Error(res.error || 'บันทึกไม่สำเร็จ');
-
-        state.slip = res.slip;
-        state.summary = res.summary;
-        state.saved = true;
-        if (res.spreadsheetUrl) state.spreadsheetUrl = stripMarkdownUrl(res.spreadsheetUrl);
-
-        renderConfirmView();
-
-        const cs = res.categorySummary || {};
-        el('txtModalAmt').textContent = `฿ ${formatBaht(res.slip.amount)}`;
-        el('txtModalDesc').innerHTML =
-          `หมวด <strong>${esc(res.slip.main_category)} › ${esc(res.slip.sub_category)}</strong><br>` +
-          `สะสมหมวดนี้ ฿ ${formatBaht(cs.categoryTotal || res.slip.amount)} (${Number(cs.percentage || 0).toFixed(1)}% ของเดือน)`;
-
-        const modalSheet = el('btnModalSheet');
-        if (state.spreadsheetUrl) {
-          modalSheet.href = state.spreadsheetUrl;
-          modalSheet.classList.remove('hidden');
-        } else {
-          modalSheet.classList.add('hidden');
-        }
-        el('modalSuccess').classList.remove('hidden');
-      } catch (err) {
-        showToast('บันทึกไม่สำเร็จ: ' + (err.message || err));
-      } finally {
-        state.busy = false;
-        btn.disabled = false;
-        btn.textContent = state.saved ? 'อัปเดตข้อมูลลง Google Sheet ✓' : oldText;
-      }
-    }
-
-    async function cancelSlip() {
-      if (state.busy || !state.txId) return;
-      if (!confirm('ต้องการยกเลิกรายการสลิปนี้ใช่ไหมครับ?')) return;
-
-      state.busy = true;
-      try {
-        const res = await apiPost({ action: 'cancelSlip', txId: state.txId, userId: state.userId });
-        if (!res.ok) throw new Error(res.error || 'ยกเลิกไม่สำเร็จ');
-        state.slip.status = 'CANCELLED';
-        renderConfirmView();
-        showToast('ยกเลิกรายการเรียบร้อยแล้ว');
-      } catch (err) {
-        showToast('ยกเลิกไม่สำเร็จ: ' + (err.message || err));
-      } finally {
-        state.busy = false;
-      }
-    }
-
-    async function addMainCategory() {
-      const name = el('inpNewMain').value.trim();
-      if (!name || state.busy) return;
-      state.busy = true;
-      try {
-        const res = await apiPost({ action: 'addMainCategory', userId: state.userId, mainCategory: name, subCategory: 'อื่นๆ' });
-        if (!res.ok) throw new Error(res.error);
-        state.categories = res.categories;
-        state.selectedMain = name;
-        state.selectedSub = 'อื่นๆ';
-        el('inpNewMain').value = '';
-        renderCategories();
-        renderLiveProgress();
-        showToast(`เพิ่มหมวดหลัก "${name}" แล้ว`);
-      } catch (err) {
-        showToast('เพิ่มหมวดไม่สำเร็จ: ' + (err.message || err));
-      } finally {
-        state.busy = false;
-      }
-    }
-
-    async function deleteMainCategory(mainName) {
-      if (state.busy || !confirm(`ลบหมวดหลัก "${mainName}" ใช่ไหมครับ?`)) return;
-      state.busy = true;
-      try {
-        const res = await apiPost({ action: 'deleteMainCategory', userId: state.userId, mainCategory: mainName });
-        if (!res.ok) throw new Error(res.error);
-        state.categories = res.categories;
-        renderCategories();
-        renderLiveProgress();
-        showToast(`ลบหมวด "${mainName}" แล้ว`);
-      } catch (err) {
-        showToast('ลบหมวดไม่สำเร็จ: ' + (err.message || err));
-      } finally {
-        state.busy = false;
-      }
-    }
-
-    async function addSubCategory() {
-      const name = el('inpNewSub').value.trim();
-      if (!name || !state.selectedMain || state.busy) return;
-      state.busy = true;
-      try {
-        const res = await apiPost({
-          action: 'addSubCategory',
-          userId: state.userId,
-          mainCategory: state.selectedMain,
-          subCategory: name
-        });
-        if (!res.ok) throw new Error(res.error);
-        state.categories = res.categories;
-        state.selectedSub = name;
-        el('inpNewSub').value = '';
-        renderCategories();
-        showToast(`เพิ่มหมวดย่อย "${name}" แล้ว`);
-      } catch (err) {
-        showToast('เพิ่มหมวดย่อยไม่สำเร็จ: ' + (err.message || err));
-      } finally {
-        state.busy = false;
-      }
-    }
-
-    async function deleteSubCategory(mainName, subName) {
-      if (state.busy || !confirm(`ลบหมวดย่อย "${subName}" ใช่ไหมครับ?`)) return;
-      state.busy = true;
-      try {
-        const res = await apiPost({
-          action: 'deleteSubCategory',
-          userId: state.userId,
-          mainCategory: mainName,
-          subCategory: subName
-        });
-        if (!res.ok) throw new Error(res.error);
-        state.categories = res.categories;
-        renderCategories();
-        showToast(`ลบหมวดย่อย "${subName}" แล้ว`);
-      } catch (err) {
-        showToast('ลบไม่สำเร็จ: ' + (err.message || err));
-      } finally {
-        state.busy = false;
-      }
-    }
-
     function showErrorState(title, desc) {
       el('txtErrorTitle').textContent = title;
       el('txtErrorDesc').textContent = desc;
@@ -1336,7 +1789,10 @@
     }
 
     function closeLiffOrModal() {
+      if (state.syncingSave) return;
+      flushPendingDelete();
       el('modalSuccess').classList.add('hidden');
+      if (el('pillSyncStatus').classList.contains('error')) return;
       try {
         if (window.liff && window.liff.isInClient()) {
           window.liff.closeWindow();
@@ -1351,7 +1807,7 @@
         el('inpAmount').focus();
       });
 
-      el('btnApplyAmt').addEventListener('click', () => {
+      const applyAmount = () => {
         const val = Number(el('inpAmount').value);
         if (!Number.isFinite(val) || val <= 0) {
           showToast('กรุณาระบุยอดเงินมากกว่า 0 บาท');
@@ -1362,22 +1818,36 @@
         el('boxAmountEditor').classList.add('hidden');
         el('boxAmountDisplay').classList.remove('hidden');
         renderLiveProgress();
+      };
+
+      el('btnApplyAmt').addEventListener('click', applyAmount);
+      el('inpAmount').addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') applyAmount();
       });
 
       el('btnToggleManage').addEventListener('click', () => {
         state.manageMode = !state.manageMode;
-        renderCategories();
+        renderAllCategoryChips();
       });
 
-      el('btnAddMain').addEventListener('click', addMainCategory);
-      el('btnAddSub').addEventListener('click', addSubCategory);
+      el('btnAddMain').addEventListener('click', optimisticAddMainCategory);
+      el('inpNewMain').addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') optimisticAddMainCategory();
+      });
+
+      el('btnAddSub').addEventListener('click', optimisticAddSubCategory);
+      el('inpNewSub').addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') optimisticAddSubCategory();
+      });
+
       el('btnSaveSlip').addEventListener('click', saveSlip);
-      el('btnCancelSlip').addEventListener('click', cancelSlip);
+      el('btnCancelSlip').addEventListener('click', handleCancelSlipTap);
       el('btnOpenSummary').addEventListener('click', () => loadAndRenderSummary(state.monthKey));
       el('btnBackConfirm').addEventListener('click', () => renderConfirmView());
       el('btnPrevMonth').addEventListener('click', () => loadAndRenderSummary(shiftMonthKey(state.monthKey, -1)));
       el('btnNextMonth').addEventListener('click', () => loadAndRenderSummary(shiftMonthKey(state.monthKey, 1)));
       el('btnRetry').addEventListener('click', init);
+      el('btnModalRetry').addEventListener('click', saveSlip);
 
       el('btnModalSummary').addEventListener('click', () => {
         el('modalSuccess').classList.add('hidden');
@@ -1386,44 +1856,15 @@
       el('btnModalClose').addEventListener('click', closeLiffOrModal);
     }
 
-    async function init() {
+    async function fetchAndRenderSlip() {
       switchSection('viewLoading');
-
-      if (window.liff && state.liffId) {
-        try {
-          await window.liff.init({ liffId: state.liffId });
-          const refreshed = parseEntryParams();
-          if (!state.txId && refreshed.txId) state.txId = refreshed.txId;
-          if (!state.userId && refreshed.userId) state.userId = refreshed.userId;
-          if (refreshed.view) state.view = refreshed.view;
-          if (refreshed.month) state.monthKey = refreshed.month;
-
-          if (!state.userId) {
-            const ctx = window.liff.getContext && window.liff.getContext();
-            if (ctx) {
-              state.userId = ctx.groupId || ctx.roomId || ctx.userId || '';
-            }
-          }
-        } catch (_) {}
-      }
-
       try {
-        if (state.view === 'summary' || (!state.txId && state.userId)) {
-          await loadAndRenderSummary(state.monthKey);
-          return;
-        }
-        if (!state.txId) {
-          showErrorState('เปิดหน้านี้จากแชท LINE OA เก็บสลิป', 'กรุณาส่งรูปสลิปในแชท LINE แล้วกดปุ่ม "แก้ไขเพิ่มเติม / เปลี่ยนหมวด" บนการ์ดครับ');
-          return;
-        }
-
         const res = await apiGet({
           action: 'getSlip',
           txId: state.txId,
           userId: state.userId,
           month: state.monthKey
         });
-
         if (!res.ok) throw new Error(res.error || 'ไม่พบข้อมูลสลิป');
 
         state.slip = res.slip;
@@ -1436,12 +1877,55 @@
         state.summary = res.summary;
         state.saved = res.source === 'EXPENSES' && res.slip.status === 'CONFIRMED';
         state.spreadsheetUrl = stripMarkdownUrl(res.spreadsheetUrl || '');
-        applyAssets(res.assets);
 
+        if (state.userId) {
+          localCache.set(`kb_cats_${state.userId}`, state.categories);
+          if (state.summary) localCache.set(`kb_sum_${state.userId}_${state.monthKey}`, state.summary);
+        }
+
+        applyAssets(res.assets);
         renderConfirmView();
       } catch (err) {
         showErrorState('โหลดข้อมูลสลิปไม่สำเร็จ', err.message || String(err));
       }
+    }
+
+    // Parallel Init: start GAS fetch immediately when params are already in URL
+    async function init() {
+      let liffPromise = Promise.resolve();
+      if (window.liff && state.liffId) {
+        liffPromise = window.liff.init({ liffId: state.liffId }).then(() => {
+          const refreshed = parseEntryParams();
+          if (!state.txId && refreshed.txId) state.txId = refreshed.txId;
+          if (!state.userId && refreshed.userId) state.userId = refreshed.userId;
+          if (refreshed.view) state.view = refreshed.view;
+          if (refreshed.month) state.monthKey = refreshed.month;
+          if (!state.userId) {
+            const ctx = window.liff.getContext && window.liff.getContext();
+            if (ctx) state.userId = ctx.groupId || ctx.roomId || ctx.userId || '';
+          }
+        }).catch(() => {});
+      }
+
+      if (state.view === 'summary' && state.userId) {
+        loadAndRenderSummary(state.monthKey);
+        return;
+      }
+      if (state.txId) {
+        fetchAndRenderSlip();
+        return;
+      }
+
+      await liffPromise;
+      if (state.view === 'summary' || (!state.txId && state.userId)) {
+        await loadAndRenderSummary(state.monthKey);
+        return;
+      }
+      if (!state.txId) {
+        showErrorState('เปิดหน้านี้จากแชท LINE OA เก็บสลิป', 'กรุณาส่งรูปสลิปในแชท LINE แล้วกดปุ่ม "แก้ไขเพิ่มเติม / เปลี่ยนหมวด" บนการ์ดครับ');
+        return;
+      }
+      await fetchAndRenderSlip();
     }
 
     bindEvents();
