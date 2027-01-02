@@ -2,6 +2,9 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>เก็บสลิป (KebSlip)</title>
   <link rel="preconnect" href="//fonts.googleapis.com" />
@@ -31,7 +34,7 @@
       --slate-100: #F1F5F9;
       --bg: #F3F6FB;
       --card: #FFFFFF;
-      --shadow-card: 0 12px 32px rgba(15, 42, 107, 0.08);
+      --shadow-card: 0 10px 28px rgba(15, 42, 107, 0.07);
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -54,57 +57,26 @@
       position: relative;
     }
 
-    .hero-header {
-      position: relative;
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 55%, var(--blue-600) 100%);
-      padding: 18px 20px 68px;
-      border-bottom-left-radius: 28px;
-      border-bottom-right-radius: 28px;
+    /* Compact Clean Hero Banner (No old title/version badge) */
+    .hero-banner-wrap {
+      width: 100%;
+      background: linear-gradient(135deg, #FFFFFF 0%, #DBEAFE 55%, #1D4ED8 100%);
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
       overflow: hidden;
-      color: #fff;
-    }
-    .hero-header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url('./assets/header-bg.jpg');
-      background-size: cover;
-      background-position: center;
-      opacity: 0.24;
-      pointer-events: none;
-    }
-    .hero-bar {
+      box-shadow: 0 8px 24px rgba(15, 42, 107, 0.10);
       position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: #fff;
-      padding: 2px;
+    .hero-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
       object-fit: cover;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-    }
-    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.2; }
-    .brand-sub { font-size: 11px; color: #BFDBFE; }
-    .ver-pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(6px);
+      aspect-ratio: 21 / 9;
     }
 
     .main-container {
-      padding: 0 16px;
-      margin-top: -50px;
+      padding: 14px 16px 0;
       position: relative;
       z-index: 2;
       display: flex;
@@ -179,9 +151,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      border: 1px solid var(--slate-200);
-      background: var(--slate-100);
-      color: var(--slate-700);
+      border: 1px solid #DBEAFE;
+      background: var(--blue-50);
+      color: var(--blue-600);
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
@@ -189,7 +161,7 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.14s var(--ease-spring), background 0.15s;
+      transition: transform 0.14s var(--ease-spring);
     }
     .btn-edit-pill:active { transform: scale(0.94); }
 
@@ -243,44 +215,54 @@
     }
     .slip-merchant { font-size: 14px; font-weight: 600; color: var(--slate-900); }
     .slip-subline { font-size: 12px; color: var(--slate-500); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .slip-drive-link {
-      display: inline-flex;
+
+    /* View-Only Original Slip Button */
+    .slip-drive-btn {
+      display: flex;
       align-items: center;
-      gap: 4px;
-      margin-top: 6px;
-      font-size: 12px;
-      font-weight: 600;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--blue-50);
+      border: 1px solid #DBEAFE;
       color: var(--blue-600);
+      font-size: 13px;
+      font-weight: 600;
       text-decoration: none;
+      transition: transform 0.14s var(--ease-spring), background 0.15s;
     }
+    .slip-drive-btn:active { transform: scale(0.98); background: #DBEAFE; }
 
     .sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      gap: 8px;
     }
     .sec-title { font-size: 13px; font-weight: 600; color: var(--slate-700); }
     .btn-manage {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--blue-600);
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      padding: 5px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       transition: all 0.18s var(--ease-spring);
     }
-    .btn-manage.active { background: var(--blue-50); color: var(--navy-800); }
-
-    /* Smooth Chip Motion */
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .btn-manage.active {
+      background: var(--blue-600);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
     }
+
+    /* Normal Mode Chips */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       display: inline-flex;
       align-items: center;
@@ -295,19 +277,7 @@
       font-weight: 500;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      max-width: 240px;
-      overflow: hidden;
-      white-space: nowrap;
-      transition:
-        transform 0.22s var(--ease-spring),
-        opacity 0.2s ease,
-        background 0.2s ease,
-        color 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        max-width 0.22s var(--ease-spring),
-        padding 0.22s var(--ease-spring),
-        margin 0.22s var(--ease-spring);
+      transition: transform 0.18s var(--ease-spring), background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .chip:active { transform: scale(0.94); }
     .chip.main-active {
@@ -323,71 +293,137 @@
       border-color: #FDBA74;
       font-weight: 600;
     }
-    .chip-pop {
-      animation: chipPopIn 0.24s var(--ease-spring);
+
+    /* Manage Mode: Draggable Reorder + Rename + Delete Rows */
+    .manage-hint {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin: -4px 0 10px;
     }
-    @keyframes chipPopIn {
-      0% { opacity: 0; transform: scale(0.75); }
-      70% { opacity: 1; transform: scale(1.04); }
-      100% { opacity: 1; transform: scale(1); }
+    .manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .chip-removing {
+    .manage-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      border: 1.2px solid var(--slate-200);
+      transition:
+        transform 0.2s var(--ease-spring),
+        box-shadow 0.2s ease,
+        background 0.18s ease,
+        border-color 0.18s ease,
+        opacity 0.22s ease,
+        max-height 0.22s ease,
+        padding 0.22s ease,
+        margin 0.22s ease;
+      max-height: 64px;
+      overflow: hidden;
+    }
+    .manage-row.selected {
+      background: #F5F9FF;
+      border-color: #93C5FD;
+    }
+    .manage-row.dragging {
+      background: #EFF6FF;
+      border-color: var(--blue-500);
+      box-shadow: 0 10px 26px rgba(29, 78, 216, 0.18);
+      transform: scale(1.02);
+      position: relative;
+      z-index: 10;
+    }
+    .manage-row.row-removing {
       opacity: 0 !important;
-      transform: scale(0.65) !important;
-      max-width: 0 !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
+      transform: translateX(-16px) scale(0.95) !important;
+      max-height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
       border-width: 0 !important;
-      margin: 0 -4px !important;
-      pointer-events: none;
+      margin: -3px 0 !important;
     }
-    .chip-del {
+    .drag-handle {
+      width: 28px;
+      height: 30px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(220, 38, 38, 0.12);
-      color: var(--red-600);
-      font-size: 13px;
-      font-weight: 700;
-      margin-left: 2px;
-      transition: transform 0.14s ease, background 0.14s ease;
+      color: #94A3B8;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+      border-radius: 8px;
     }
-    .chip-del:active { transform: scale(0.85); background: rgba(220, 38, 38, 0.26); }
-    .chip.main-active .chip-del { background: rgba(255, 255, 255, 0.26); color: #fff; }
+    .drag-handle:active { cursor: grabbing; color: var(--blue-600); background: var(--blue-50); }
+    .manage-row-label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--slate-900);
+      cursor: pointer;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .manage-row.selected .manage-row-label { font-weight: 600; color: var(--navy-800); }
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.14s var(--ease-spring);
+    }
+    .icon-btn:active { transform: scale(0.88); }
+    .icon-btn.edit { color: var(--blue-600); }
+    .icon-btn.edit:hover { background: var(--blue-50); }
+    .icon-btn.del { color: var(--red-600); }
+    .icon-btn.del:hover { background: var(--red-50); }
+    .icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
     .divider { height: 1px; background: var(--slate-200); margin: 14px 0; }
 
-    .manage-box {
-      margin-top: 12px;
-      padding: 12px;
-      background: #F8FAFC;
-      border: 1px dashed var(--slate-300);
-      border-radius: 14px;
+    .add-inline-wrap {
+      margin-top: 10px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      animation: fadeSlideIn 0.2s var(--ease-spring);
+      gap: 6px;
     }
-    .inline-form { display: flex; gap: 6px; }
-    .inline-form input {
+    .add-inline-wrap input {
       flex: 1;
-      border: 1px solid var(--slate-300);
-      border-radius: 10px;
-      padding: 9px 10px;
+      border: 1.2px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 9px 11px;
       font-family: inherit;
       font-size: 13px;
       outline: none;
-      background: #fff;
-      transition: border-color 0.15s;
+      background: #F8FAFC;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .inline-form input:focus { border-color: var(--blue-600); }
-    .inline-form button {
+    .add-inline-wrap input:focus { border-color: var(--blue-600); background: #fff; }
+    .add-inline-wrap button {
       border: none;
-      border-radius: 10px;
-      padding: 9px 13px;
+      border-radius: 11px;
+      padding: 9px 14px;
       background: var(--navy-800);
       color: #fff;
       font-family: inherit;
@@ -397,7 +433,7 @@
       white-space: nowrap;
       transition: transform 0.14s var(--ease-spring);
     }
-    .inline-form button:active { transform: scale(0.95); }
+    .add-inline-wrap button:active { transform: scale(0.95); }
 
     .progress-card {
       background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%);
@@ -419,13 +455,13 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--blue-600);
-      color: #fff;
+      background: #EEF0FF;
+      color: #3B44A8;
       white-space: nowrap;
     }
     .prog-track {
       width: 100%;
-      height: 10px;
+      height: 8px;
       border-radius: 999px;
       background: #E2E8F0;
       overflow: hidden;
@@ -434,7 +470,7 @@
     .prog-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--orange-500) 0%, var(--blue-600) 100%);
+      background: linear-gradient(90deg, #4F5BD5 0%, #2AA89B 100%);
       width: 0%;
       transition: width 0.35s var(--ease-spring);
     }
@@ -473,7 +509,7 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28);
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.24);
       transition: transform 0.14s var(--ease-spring), opacity 0.15s;
     }
     .btn-primary-cta:active { transform: scale(0.975); }
@@ -490,7 +526,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.24);
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.22);
       transition: transform 0.14s var(--ease-spring);
     }
     .btn-orange:active { transform: scale(0.96); }
@@ -511,7 +547,6 @@
       background: var(--red-600);
       color: #fff;
       border-color: var(--red-600);
-      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.28);
     }
     .btn-danger-outline:active { transform: scale(0.96); }
 
@@ -534,8 +569,8 @@
     .btn-secondary-full:active { transform: scale(0.98); }
     .btn-secondary-full:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Summary View */
-    .month-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    /* Refined Modern Fintech Monthly Summary */
+    .month-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .month-btn {
       width: 36px;
       height: 36px;
@@ -554,71 +589,98 @@
     .month-sync { font-size: 11px; color: var(--blue-600); min-height: 15px; }
 
     .sum-hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
-      border: 1px solid #DBEAFE;
+      text-align: center;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 16px;
       margin-bottom: 18px;
     }
-    .sum-hero img { width: 58px; height: 58px; object-fit: contain; }
-    .sum-total-amt { font-size: 26px; font-weight: 700; color: var(--navy-900); line-height: 1.15; }
-    .sum-total-cnt { font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+    .sum-total-lbl { font-size: 12px; color: var(--slate-500); margin-bottom: 2px; }
+    .sum-total-amt { font-size: 28px; font-weight: 700; color: var(--navy-900); line-height: 1.15; letter-spacing: -0.5px; }
+    .sum-total-cnt { font-size: 12px; color: var(--slate-500); margin-top: 4px; }
 
-    .donut-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
-    .donut-ring {
-      width: 176px;
-      height: 176px;
-      border-radius: 50%;
+    .donut-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
       position: relative;
+    }
+    .donut-svg-wrap {
+      position: relative;
+      width: 184px;
+      height: 184px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--slate-200);
-      transition: background 0.35s ease;
     }
-    .donut-hole {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      background: #fff;
+    .donut-svg {
+      width: 184px;
+      height: 184px;
+      transform: rotate(-90deg);
+    }
+    .donut-center {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.06);
       text-align: center;
-      padding: 8px;
+      padding: 20px;
+      pointer-events: none;
     }
     .donut-hole-lbl { font-size: 11px; color: var(--slate-500); }
-    .donut-hole-val { font-size: 14px; font-weight: 700; color: var(--navy-900); }
+    .donut-hole-val { font-size: 16px; font-weight: 700; color: var(--navy-900); margin-top: 2px; }
 
-    .sum-list { display: flex; flex-direction: column; gap: 12px; }
+    .sum-list { display: flex; flex-direction: column; gap: 13px; }
     .sum-item {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding-bottom: 10px;
+      gap: 7px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--slate-100);
     }
     .sum-item:last-child { border-bottom: none; padding-bottom: 0; }
     .sum-item-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .sum-item-left { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--slate-900); }
+    .sum-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-900);
+      min-width: 0;
+    }
     .color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .sum-item-right { text-align: right; font-size: 13px; font-weight: 700; color: var(--navy-900); }
-    .sum-item-pct { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-left: 4px; }
-    .mini-bar { height: 6px; background: var(--slate-100); border-radius: 999px; overflow: hidden; }
+    .sum-item-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-900);
+      flex-shrink: 0;
+    }
+    .pct-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      min-width: 48px;
+      text-align: center;
+    }
+    .mini-bar { height: 6px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
     .mini-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s var(--ease-spring); }
 
     .loading-card { text-align: center; padding: 36px 20px; }
 
-    /* Optimistic Success Modal + Live Sync Pill */
+    /* Modals (Delete Confirm, Rename, Success) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.52);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: flex-end;
@@ -628,19 +690,86 @@
     }
     .modal-sheet {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       background: #fff;
       border-radius: 24px;
-      padding: 22px 20px 20px;
+      padding: 24px 20px 20px;
       text-align: center;
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
       animation: slideUp 0.24s var(--ease-spring);
     }
     @keyframes slideUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .modal-mascot { width: 80px; height: 80px; object-fit: contain; margin: 0 auto 6px; }
-    .modal-title { font-size: 18px; font-weight: 700; color: var(--green-600); margin: 0 0 6px; }
+
+    .modal-icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .modal-icon-circle.danger { background: #FEE2E2; color: #DC2626; }
+    .modal-icon-circle.edit { background: #EFF6FF; color: #1D4ED8; }
+
+    .modal-mascot { width: 78px; height: 78px; object-fit: contain; margin: 0 auto 6px; }
+    .modal-title { font-size: 18px; font-weight: 700; color: var(--slate-900); margin: 0 0 6px; }
+    .modal-title.success { color: var(--green-600); }
     .modal-amt { font-size: 28px; font-weight: 700; color: var(--navy-900); margin-bottom: 6px; }
-    .modal-desc { font-size: 13px; color: var(--slate-500); margin-bottom: 12px; line-height: 1.5; }
+    .modal-desc { font-size: 13px; color: var(--slate-500); margin-bottom: 18px; line-height: 1.55; }
+
+    .modal-input {
+      width: 100%;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--slate-900);
+      outline: none;
+      margin-bottom: 16px;
+      background: #F8FAFC;
+    }
+    .modal-input:focus { border-color: var(--blue-600); background: #fff; }
+
+    .modal-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-modal-cancel {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 12px;
+      background: #F1F5F9;
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-modal-danger {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 12px;
+      background: #DC2626;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
+    }
+    .btn-modal-primary {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 12px;
+      background: var(--blue-600);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.25);
+    }
+
     .sync-pill {
       display: inline-flex;
       align-items: center;
@@ -665,7 +794,6 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Interactive Toast with Undo */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -675,31 +803,17 @@
       color: #fff;
       font-size: 13px;
       font-weight: 500;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 999px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
       z-index: 60;
       max-width: 92%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      text-align: center;
       animation: toastIn 0.22s var(--ease-spring);
     }
     @keyframes toastIn {
       from { opacity: 0; transform: translate(-50%, 14px); }
       to { opacity: 1; transform: translate(-50%, 0); }
-    }
-    .toast-undo-btn {
-      border: none;
-      background: rgba(255, 255, 255, 0.16);
-      color: #FDBA74;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
     }
 
     .hidden { display: none !important; }
@@ -707,17 +821,9 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="hero-header">
-      <div class="hero-bar">
-        <div class="brand">
-          <img id="imgBrandLogo" class="brand-logo" src="./assets/logo-icon.png" alt="KebSlip" onerror="this.style.display='none'" />
-          <div>
-            <div class="brand-title">เก็บสลิป (KebSlip)</div>
-            <div class="brand-sub">ระบบจัดการรายจ่ายอัจฉริยะ</div>
-          </div>
-        </div>
-        <span class="ver-pill">V4.0</span>
-      </div>
+    <!-- Compact Hero Banner -->
+    <header class="hero-banner-wrap">
+      <img id="imgHeroBanner" class="hero-banner-img" src="./assets/hero-banner.jpg?v=50" alt="เก็บสลิป เก็บทุกสลิป จดครบทุกบิล คุมอยู่ทุกงวด" />
     </header>
 
     <main class="main-container">
@@ -746,7 +852,7 @@
       <section id="viewError" class="card loading-card hidden">
         <img id="imgErrorMascot" src="./assets/mascot-alert.png" alt="แจ้งเตือน" style="width:72px;height:72px;object-fit:contain;margin-bottom:8px;" onerror="this.style.display='none'" />
         <div id="txtErrorTitle" style="font-size:16px;font-weight:700;color:#B91C1C;margin-bottom:6px;">ไม่สามารถโหลดข้อมูลได้</div>
-        <div id="txtErrorDesc" style="font-size:13px;color:#64748B;margin-bottom:16px;">กรุณาเปิดหน้านี้จากปุ่มบนการ์ดในแชท LINE OA เก็บสลิปครับ</div>
+        <div id="txtErrorDesc" style="font-size:13px;color:#64748B;margin-bottom:16px;word-break:break-word;">กรุณาเปิดหน้านี้จากปุ่มบนการ์ดในแชท LINE OA เก็บสลิปครับ</div>
         <button id="btnRetry" class="btn-primary-cta" type="button">ลองโหลดใหม่อีกครั้ง</button>
       </section>
 
@@ -779,16 +885,29 @@
               <span id="txtBank">-</span>
             </div>
             <div id="txtRefNo" class="slip-subline" style="font-size:11px;"></div>
-            <a id="linkDriveSlip" class="slip-drive-link hidden" href="#" target="_blank" rel="noopener">ดูรูปสลิปต้นฉบับ ↗</a>
           </div>
+
+          <a id="linkDriveSlip" class="slip-drive-btn hidden" href="#" target="_blank" rel="noopener">
+            <span>ดูรูปสลิปต้นฉบับ ↗</span>
+            <span style="font-size:11px;font-weight:500;opacity:0.85;">(ดูได้อย่างเดียว)</span>
+          </a>
         </div>
 
+        <!-- Category Card (Supports Normal Mode + Manage Mode: Rename / Drag Reorder / Confirm Delete) -->
         <div class="card">
           <div class="sec-head">
             <span class="sec-title">หมวดหมู่หลัก</span>
             <button id="btnToggleManage" class="btn-manage" type="button">⚙ จัดการหมวด</button>
           </div>
+
+          <div id="hintManageMain" class="manage-hint hidden">จับปุ่ม ⋮⋮ เพื่อลากสลับลำดับ • แตะดินสอแก้ชื่อ • แตะถังขยะเพื่อลบ</div>
           <div id="wrapMainCats" class="chip-wrap"></div>
+          <div id="listManageMain" class="manage-list hidden"></div>
+
+          <div id="boxAddMain" class="add-inline-wrap hidden">
+            <input id="inpNewMain" type="text" placeholder="เพิ่มหมวดหลักใหม่ (เช่น รถ 726512)" />
+            <button id="btnAddMain" type="button">+ เพิ่ม</button>
+          </div>
 
           <div class="divider"></div>
 
@@ -796,18 +915,14 @@
             <span class="sec-title">หมวดหมู่ย่อย</span>
             <span id="txtSelectedPair" style="font-size:11px; color:#64748B;"></span>
           </div>
-          <div id="wrapSubCats" class="chip-wrap"></div>
 
-          <div id="boxManageCats" class="manage-box hidden">
-            <div style="font-size:12px; font-weight:600; color:#334155;">เพิ่ม/ลบได้ทันที (แตะ × เพื่อลบแบบมีปุ่มเลิกทำ)</div>
-            <div class="inline-form">
-              <input id="inpNewMain" type="text" placeholder="ชื่อหมวดหลักใหม่ (เช่น รถ 726512)" />
-              <button id="btnAddMain" type="button">+ หมวดหลัก</button>
-            </div>
-            <div class="inline-form">
-              <input id="inpNewSub" type="text" placeholder="ชื่อหมวดย่อยใหม่ในหมวดที่เลือก" />
-              <button id="btnAddSub" type="button">+ หมวดย่อย</button>
-            </div>
+          <div id="hintManageSub" class="manage-hint hidden">จัดการหมวดย่อยในหมวด "<span id="lblManageMainName">-</span>" (ลากสลับ / แก้ชื่อ / ลบได้)</div>
+          <div id="wrapSubCats" class="chip-wrap"></div>
+          <div id="listManageSub" class="manage-list hidden"></div>
+
+          <div id="boxAddSub" class="add-inline-wrap hidden">
+            <input id="inpNewSub" type="text" placeholder="เพิ่มหมวดย่อยใหม่ในหมวดที่เลือก" />
+            <button id="btnAddSub" type="button">+ เพิ่ม</button>
           </div>
         </div>
 
@@ -839,7 +954,7 @@
         </div>
       </section>
 
-      <!-- Monthly Summary View -->
+      <!-- Monthly Summary View (Refined Modern Fintech Palette) -->
       <section id="viewSummary" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
         <div class="card">
           <div class="month-nav">
@@ -852,17 +967,15 @@
           </div>
 
           <div class="sum-hero">
-            <div>
-              <div style="font-size:12px; color:#64748B;">ยอดใช้จ่ายสะสมทั้งเดือน</div>
-              <div id="txtSumTotal" class="sum-total-amt">฿ 0.00</div>
-              <div id="txtSumCount" class="sum-total-cnt">0 รายการ</div>
-            </div>
-            <img id="imgChartMascot" src="./assets/mascot-chart.png" alt="สรุปกราฟ" onerror="this.style.display='none'" />
+            <div class="sum-total-lbl">ยอดใช้จ่ายสะสมทั้งเดือน</div>
+            <div id="txtSumTotal" class="sum-total-amt">฿ 0.00</div>
+            <div id="txtSumCount" class="sum-total-cnt">บันทึกแล้ว 0 รายการ</div>
           </div>
 
           <div class="donut-section">
-            <div id="donutRing" class="donut-ring">
-              <div class="donut-hole">
+            <div class="donut-svg-wrap">
+              <svg id="donutSvg" class="donut-svg" viewBox="0 0 180 180"></svg>
+              <div class="donut-center">
                 <div class="donut-hole-lbl">ทั้งหมด</div>
                 <div id="txtDonutVal" class="donut-hole-val">฿ 0</div>
               </div>
@@ -878,11 +991,49 @@
     </main>
   </div>
 
+  <!-- In-App Delete Confirmation Popup -->
+  <div id="modalDeleteConfirm" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-icon-circle danger">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 class="modal-title">ยืนยันการลบหมวดหมู่?</h2>
+      <div id="txtDeleteConfirmDesc" class="modal-desc">-</div>
+      <div class="modal-btn-row">
+        <button id="btnCancelDeleteModal" class="btn-modal-cancel" type="button">ยกเลิก</button>
+        <button id="btnConfirmDeleteModal" class="btn-modal-danger" type="button">ยืนยันลบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-App Rename Category Modal -->
+  <div id="modalRename" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-icon-circle edit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </div>
+      <h2 id="txtRenameTitle" class="modal-title">แก้ไขชื่อหมวดหมู่</h2>
+      <div id="txtRenameSub" class="modal-desc" style="margin-bottom:12px;">ระบุชื่อใหม่ที่ต้องการใช้งาน</div>
+      <input id="inpRenameValue" class="modal-input" type="text" placeholder="พิมพ์ชื่อหมวดหมู่ใหม่..." />
+      <div class="modal-btn-row">
+        <button id="btnCancelRenameModal" class="btn-modal-cancel" type="button">ยกเลิก</button>
+        <button id="btnConfirmRenameModal" class="btn-modal-primary" type="button">บันทึกชื่อใหม่</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Optimistic Success Modal -->
   <div id="modalSuccess" class="modal-backdrop hidden">
     <div class="modal-sheet">
       <img id="imgSuccessMascot" class="modal-mascot" src="./assets/mascot-success.png" alt="บันทึกสำเร็จ" onerror="this.style.display='none'" />
-      <h2 id="txtModalTitle" class="modal-title">บันทึกสลิปเรียบร้อย ✓</h2>
+      <h2 id="txtModalTitle" class="modal-title success">บันทึกสลิปเรียบร้อย ✓</h2>
       <div id="txtModalAmt" class="modal-amt">฿ 0.00</div>
       <div id="txtModalDesc" class="modal-desc">-</div>
       <div id="pillSyncStatus" class="sync-pill syncing">
@@ -898,19 +1049,32 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden">
-    <span id="toastText"></span>
-    <button id="toastUndoBtn" class="toast-undo-btn hidden" type="button">เลิกทำ</button>
-  </div>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
-    const HTTPS = 'https:' + '//';
-        const GAS_DEPLOY_ID = 'AKfycbwfe_yqEVRb4wECKFy4NBKZYLnVGKeGZAHNyOVlxrkYNM6-HZW0qu80GYPj3H_lZg';
-    const GAS_API_URL = HTTPS + ['script', 'google', 'com'].join('.') + '/macros/s/' + GAS_DEPLOY_ID + '/exec';
+    const PROTO = 'https:' + '//';
+    const GAS_HOST = ['script', 'google', 'com'].join('.');
+    const GAS_DEPLOY_ID = 'AKfycbwfe_yqEVRb4wECKFy4NBKZYLnVGKeGZAHNyOVlxrkYNM6-HZW0qu80GYPj3H_lZg';
+    const GAS_API_URL = PROTO + GAS_HOST + '/macros/s/' + GAS_DEPLOY_ID + '/exec';
 
-    const CHART_COLORS = ['#1D4ED8', '#F97316', '#16A34A', '#7C3AED', '#0EA5E9', '#EC4899', '#EAB308', '#14B8A6'];
+    // Modern Harmonious Fintech Color Palette (Muted, Legible, Pastel Pill Pairs)
+    const FINTECH_PALETTE = [
+      { solid: '#4F5BD5', soft: '#EEF0FF', text: '#3B44A8' }, // Deep Indigo
+      { solid: '#2AA89B', soft: '#E8F8F6', text: '#1B7A70' }, // Seafoam Teal
+      { solid: '#8B7AE8', soft: '#F3F0FF', text: '#5E4CC2' }, // Soft Lavender
+      { solid: '#E8A855', soft: '#FEF5E7', text: '#A3681B' }, // Warm Sand Amber
+      { solid: '#E57373', soft: '#FDEEEF', text: '#B23B3B' }, // Dusty Coral
+      { solid: '#5C9CE6', soft: '#EDF5FE', text: '#2B68AD' }, // Cool Sky
+      { solid: '#6AB583', soft: '#EDF8F1', text: '#2F7547' }, // Sage Mint
+      { solid: '#8D99AE', soft: '#F1F3F6', text: '#4E596C' }  // Cool Slate
+    ];
+
     const THAI_MONTHS_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
     const THAI_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+
+    const SVG_DRAG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3.5" r="1.25"/><circle cx="10.5" cy="3.5" r="1.25"/><circle cx="5.5" cy="8" r="1.25"/><circle cx="10.5" cy="8" r="1.25"/><circle cx="5.5" cy="12.5" r="1.25"/><circle cx="10.5" cy="12.5" r="1.25"/></svg>';
+    const SVG_EDIT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+    const SVG_TRASH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
 
     function stripMarkdownUrl(raw) {
       const s = String(raw || '').trim();
@@ -952,7 +1116,6 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
-    // LocalStorage fast cache helpers
     const localCache = {
       get(key) {
         try {
@@ -984,7 +1147,8 @@
       spreadsheetUrl: '',
       syncingSave: false,
       cancelArmedTimer: null,
-      pendingDelete: null, // { timer, commitFn, undoFn }
+      pendingDeleteModal: null, // { type, mainName, subName, rowEl }
+      pendingRenameModal: null, // { type, mainName, oldName }
       summaryReqSeq: 0
     };
 
@@ -1035,27 +1199,12 @@
     }
 
     let toastTimer = null;
-    function showToast(msg, undoCallback, durationMs) {
+    function showToast(msg, durationMs) {
       const t = el('toast');
-      const txt = el('toastText');
-      const undoBtn = el('toastUndoBtn');
-      txt.textContent = msg;
-
-      if (typeof undoCallback === 'function') {
-        undoBtn.classList.remove('hidden');
-        undoBtn.onclick = () => {
-          clearTimeout(toastTimer);
-          t.classList.add('hidden');
-          undoCallback();
-        };
-      } else {
-        undoBtn.classList.add('hidden');
-        undoBtn.onclick = null;
-      }
-
+      t.textContent = msg;
       t.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden'), durationMs || 2600);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), durationMs || 2400);
     }
 
     function switchSection(sectionId) {
@@ -1064,15 +1213,26 @@
       });
     }
 
-    async function apiGet(params) {
-      const url = new URL(stripMarkdownUrl(GAS_API_URL));
-      Object.keys(params).forEach(k => {
+    // Pure string query builder (zero new URL -> 100% immune to Invalid URL)
+    function buildApiGetUrl(params) {
+      const pairs = [];
+      Object.keys(params || {}).forEach(k => {
         if (params[k] !== undefined && params[k] !== null && params[k] !== '') {
-          url.searchParams.set(k, params[k]);
+          pairs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
         }
       });
-      const res = await fetch(url.toString(), { method: 'GET', redirect: 'follow' });
-      return res.json();
+      pairs.push('_t=' + Date.now());
+      return stripMarkdownUrl(GAS_API_URL) + '?' + pairs.join('&');
+    }
+
+    async function apiGet(params) {
+      const res = await fetch(buildApiGetUrl(params), { method: 'GET', redirect: 'follow', cache: 'no-store' });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (_) {
+        throw new Error('เซิร์ฟเวอร์ตอบกลับไม่ใช่ JSON (HTTP ' + res.status + ')');
+      }
     }
 
     async function apiPost(payload) {
@@ -1080,42 +1240,26 @@
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ api: 'liff', ...payload }),
-        redirect: 'follow'
+        redirect: 'follow',
+        cache: 'no-store'
       });
-      return res.json();
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (_) {
+        throw new Error('บันทึกไม่สำเร็จ (HTTP ' + res.status + ')');
+      }
     }
 
     function applyAssets(assets) {
       if (!assets) return;
-      if (assets.logoIcon) {
-        const u = stripMarkdownUrl(assets.logoIcon);
-        el('imgBrandLogo').style.display = '';
-        el('imgBrandLogo').src = u;
-      }
-      if (assets.mascotChart) {
-        const u = stripMarkdownUrl(assets.mascotChart);
-        el('imgChartMascot').style.display = '';
-        el('imgChartMascot').src = u;
-      }
       if (assets.mascotSuccess) {
-        const u = stripMarkdownUrl(assets.mascotSuccess);
         el('imgSuccessMascot').style.display = '';
-        el('imgSuccessMascot').src = u;
+        el('imgSuccessMascot').src = stripMarkdownUrl(assets.mascotSuccess);
       }
       if (assets.mascotAlert) {
-        const u = stripMarkdownUrl(assets.mascotAlert);
         el('imgErrorMascot').style.display = '';
-        el('imgErrorMascot').src = u;
-      }
-    }
-
-    // Flush any pending Undo-delayed delete immediately before another mutation/save
-    function flushPendingDelete() {
-      if (state.pendingDelete) {
-        const pd = state.pendingDelete;
-        state.pendingDelete = null;
-        clearTimeout(pd.timer);
-        pd.commitFn();
+        el('imgErrorMascot').src = stripMarkdownUrl(assets.mascotAlert);
       }
     }
 
@@ -1158,7 +1302,7 @@
 
       el('inpNote').value = slip.note || '';
 
-      renderAllCategoryChips();
+      renderCategoriesSection();
       renderLiveProgress();
       switchSection('viewConfirm');
     }
@@ -1174,115 +1318,548 @@
         state.selectedSub = activeObj.subs[0] || 'อื่นๆ';
       }
       el('txtSelectedPair').textContent = `${state.selectedMain} › ${state.selectedSub}`;
+      el('lblManageMainName').textContent = state.selectedMain;
       return activeObj;
     }
 
-    // Targeted selection update without rebuilding main chips (Zero flicker)
-    function updateActiveChipStylesOnly() {
+    function renderCategoriesSection() {
       const activeObj = ensureValidSelection();
+      const managing = state.manageMode;
+
+      el('btnToggleManage').classList.toggle('active', managing);
+      el('btnToggleManage').textContent = managing ? '✓ เสร็จสิ้น' : '⚙ จัดการหมวด';
+
+      el('wrapMainCats').classList.toggle('hidden', managing);
+      el('wrapSubCats').classList.toggle('hidden', managing);
+      el('listManageMain').classList.toggle('hidden', !managing);
+      el('listManageSub').classList.toggle('hidden', !managing);
+      el('hintManageMain').classList.toggle('hidden', !managing);
+      el('hintManageSub').classList.toggle('hidden', !managing);
+      el('boxAddMain').classList.toggle('hidden', !managing);
+      el('boxAddSub').classList.toggle('hidden', !managing);
+
       if (!activeObj) return;
-      el('wrapMainCats').querySelectorAll('.chip').forEach(btn => {
-        const isActive = btn.dataset.main === state.selectedMain;
-        btn.classList.toggle('main-active', isActive);
-        const check = btn.querySelector('.chip-check');
-        if (check) check.classList.toggle('hidden', !isActive);
-      });
-      renderSubCategoryChips(activeObj);
-      renderLiveProgress();
-    }
-
-    function updateActiveSubStyleOnly() {
-      ensureValidSelection();
-      el('wrapSubCats').querySelectorAll('.chip').forEach(btn => {
-        const isActive = btn.dataset.sub === state.selectedSub;
-        btn.classList.toggle('sub-active', isActive);
-        const check = btn.querySelector('.chip-check');
-        if (check) check.classList.toggle('hidden', !isActive);
-      });
-    }
-
-    function renderAllCategoryChips(popMainName, popSubName) {
-      const mainWrap = el('wrapMainCats');
-      const activeObj = ensureValidSelection();
-
-      if (!activeObj) {
-        mainWrap.innerHTML = '<span style="font-size:12px;color:#64748B;">ไม่พบหมวดหมู่</span>';
-        el('wrapSubCats').innerHTML = '';
-        return;
+      if (managing) {
+        renderManageLists(activeObj);
+      } else {
+        renderChipSelectors(activeObj);
       }
+    }
 
+    function renderChipSelectors(activeObj) {
+      const mainWrap = el('wrapMainCats');
       mainWrap.innerHTML = '';
       state.categories.forEach(cat => {
         const isActive = cat.main === state.selectedMain;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.dataset.main = cat.main;
-        btn.className = `chip ${isActive ? 'main-active' : ''} ${popMainName === cat.main ? 'chip-pop' : ''}`;
-        btn.innerHTML =
-          `<span>${pickCatIcon(cat.main)}</span>` +
-          `<span>${esc(cat.main)}</span>` +
-          `<span class="chip-check ${isActive ? '' : 'hidden'}">✓</span>`;
-
-        if (state.manageMode && state.categories.length > 1) {
-          const del = document.createElement('span');
-          del.className = 'chip-del';
-          del.textContent = '×';
-          del.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            optimisticDeleteMainCategory(cat.main, btn);
-          });
-          btn.appendChild(del);
-        }
-
+        btn.className = `chip ${isActive ? 'main-active' : ''}`;
+        btn.innerHTML = `<span>${pickCatIcon(cat.main)}</span><span>${esc(cat.main)}</span>${isActive ? '<span>✓</span>' : ''}`;
         btn.addEventListener('click', () => {
           if (state.selectedMain === cat.main) return;
           state.selectedMain = cat.main;
           state.selectedSub = cat.subs[0] || 'อื่นๆ';
-          updateActiveChipStylesOnly();
+          renderCategoriesSection();
+          renderLiveProgress();
         });
         mainWrap.appendChild(btn);
       });
 
-      renderSubCategoryChips(activeObj, popSubName);
-
-      el('boxManageCats').classList.toggle('hidden', !state.manageMode);
-      el('btnToggleManage').classList.toggle('active', state.manageMode);
-      el('btnToggleManage').textContent = state.manageMode ? '✓ เสร็จสิ้น' : '⚙ จัดการหมวด';
-    }
-
-    function renderSubCategoryChips(activeObj, popSubName) {
       const subWrap = el('wrapSubCats');
       subWrap.innerHTML = '';
-      const subs = (activeObj && activeObj.subs && activeObj.subs.length) ? activeObj.subs : ['อื่นๆ'];
-
-      subs.forEach(sub => {
+      (activeObj.subs || ['อื่นๆ']).forEach(sub => {
         const isActive = sub === state.selectedSub;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.dataset.sub = sub;
-        btn.className = `chip ${isActive ? 'sub-active' : ''} ${popSubName === sub ? 'chip-pop' : ''}`;
-        btn.innerHTML =
-          `<span>${esc(sub)}</span>` +
-          `<span class="chip-check ${isActive ? '' : 'hidden'}">✓</span>`;
-
-        if (state.manageMode && subs.length > 1) {
-          const del = document.createElement('span');
-          del.className = 'chip-del';
-          del.textContent = '×';
-          del.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            optimisticDeleteSubCategory(activeObj.main, sub, btn);
-          });
-          btn.appendChild(del);
-        }
-
+        btn.className = `chip ${isActive ? 'sub-active' : ''}`;
+        btn.innerHTML = `<span>${esc(sub)}</span>${isActive ? '<span>✓</span>' : ''}`;
         btn.addEventListener('click', () => {
           if (state.selectedSub === sub) return;
           state.selectedSub = sub;
-          updateActiveSubStyleOnly();
+          renderCategoriesSection();
         });
         subWrap.appendChild(btn);
       });
+    }
+
+    function renderManageLists(activeObj) {
+      const mainList = el('listManageMain');
+      mainList.innerHTML = '';
+
+      state.categories.forEach(cat => {
+        const isSelected = cat.main === state.selectedMain;
+        const row = document.createElement('div');
+        row.className = `manage-row ${isSelected ? 'selected' : ''}`;
+        row.dataset.name = cat.main;
+
+        const handle = document.createElement('span');
+        handle.className = 'drag-handle';
+        handle.innerHTML = SVG_DRAG;
+        attachPointerReorder(handle, row, mainList, 'main');
+
+        const label = document.createElement('div');
+        label.className = 'manage-row-label';
+        label.innerHTML = `<span>${pickCatIcon(cat.main)}</span><span>${esc(cat.main)}</span>`;
+        label.addEventListener('click', () => {
+          if (state.selectedMain === cat.main) return;
+          state.selectedMain = cat.main;
+          state.selectedSub = cat.subs[0] || 'อื่นๆ';
+          renderCategoriesSection();
+          renderLiveProgress();
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'row-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'icon-btn edit';
+        editBtn.setAttribute('aria-label', 'แก้ไขชื่อ');
+        editBtn.innerHTML = SVG_EDIT;
+        editBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openRenameModal('main', cat.main, cat.main);
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'icon-btn del';
+        delBtn.setAttribute('aria-label', 'ลบหมวดหมู่');
+        delBtn.disabled = state.categories.length <= 1;
+        delBtn.innerHTML = SVG_TRASH;
+        delBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openDeleteConfirmModal('main', cat.main, '', row);
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(handle);
+        row.appendChild(label);
+        row.appendChild(actions);
+        mainList.appendChild(row);
+      });
+
+      const subList = el('listManageSub');
+      subList.innerHTML = '';
+      const subs = activeObj.subs || ['อื่นๆ'];
+
+      subs.forEach(sub => {
+        const isSelected = sub === state.selectedSub;
+        const row = document.createElement('div');
+        row.className = `manage-row ${isSelected ? 'selected' : ''}`;
+        row.dataset.name = sub;
+
+        const handle = document.createElement('span');
+        handle.className = 'drag-handle';
+        handle.innerHTML = SVG_DRAG;
+        attachPointerReorder(handle, row, subList, 'sub');
+
+        const label = document.createElement('div');
+        label.className = 'manage-row-label';
+        label.innerHTML = `<span>${esc(sub)}</span>`;
+        label.addEventListener('click', () => {
+          state.selectedSub = sub;
+          renderCategoriesSection();
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'row-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'icon-btn edit';
+        editBtn.setAttribute('aria-label', 'แก้ไขชื่อหมวดย่อย');
+        editBtn.innerHTML = SVG_EDIT;
+        editBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openRenameModal('sub', activeObj.main, sub);
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'icon-btn del';
+        delBtn.setAttribute('aria-label', 'ลบหมวดย่อย');
+        delBtn.disabled = subs.length <= 1;
+        delBtn.innerHTML = SVG_TRASH;
+        delBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openDeleteConfirmModal('sub', activeObj.main, sub, row);
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(handle);
+        row.appendChild(label);
+        row.appendChild(actions);
+        subList.appendChild(row);
+      });
+    }
+
+    // Smooth Touch & Mouse Pointer Drag-to-Reorder (works on iOS/Android LINE WebView + Desktop)
+    function attachPointerReorder(handleEl, rowEl, listEl, type) {
+      handleEl.addEventListener('pointerdown', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+
+        const beforeOrder = Array.from(listEl.children).map(n => n.dataset.name);
+        rowEl.classList.add('dragging');
+        try { handleEl.setPointerCapture(ev.pointerId); } catch (_) {}
+
+        const onMove = (moveEv) => {
+          moveEv.preventDefault();
+          const clientY = moveEv.clientY;
+          const siblings = Array.from(listEl.children).filter(el => el !== rowEl);
+          for (let i = 0; i < siblings.length; i++) {
+            const sib = siblings[i];
+            const rect = sib.getBoundingClientRect();
+            const midY = rect.top + rect.height / 2;
+            if (clientY < midY) {
+              if (rowEl.nextElementSibling !== sib) {
+                listEl.insertBefore(rowEl, sib);
+              }
+              return;
+            }
+          }
+          if (listEl.lastElementChild !== rowEl) {
+            listEl.appendChild(rowEl);
+          }
+        };
+
+        const onEnd = () => {
+          rowEl.classList.remove('dragging');
+          handleEl.removeEventListener('pointermove', onMove);
+          handleEl.removeEventListener('pointerup', onEnd);
+          handleEl.removeEventListener('pointercancel', onEnd);
+
+          const afterOrder = Array.from(listEl.children).map(n => n.dataset.name);
+          const changed = beforeOrder.length === afterOrder.length && beforeOrder.some((v, i) => v !== afterOrder[i]);
+          if (changed) {
+            commitReorder(type, afterOrder);
+          }
+        };
+
+        handleEl.addEventListener('pointermove', onMove);
+        handleEl.addEventListener('pointerup', onEnd);
+        handleEl.addEventListener('pointercancel', onEnd);
+      });
+    }
+
+    function commitReorder(type, newOrder) {
+      const snapshot = cloneCats(state.categories);
+
+      if (type === 'main') {
+        const map = {};
+        state.categories.forEach(c => { map[c.main] = c; });
+        state.categories = newOrder.map(name => map[name]).filter(Boolean);
+        localCache.set(`kb_cats_${state.userId}`, state.categories);
+        showToast('บันทึกลำดับหมวดหลักแล้ว');
+
+        apiPost({ action: 'reorderMainCategories', userId: state.userId, orderedMains: newOrder })
+          .then(res => {
+            if (!res.ok) throw new Error(res.error || 'REORDER_FAILED');
+            if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+          })
+          .catch(err => {
+            state.categories = snapshot;
+            localCache.set(`kb_cats_${state.userId}`, state.categories);
+            renderCategoriesSection();
+            showToast('สลับลำดับไม่สำเร็จ: ' + (err.message || err));
+          });
+      } else {
+        const targetMain = state.selectedMain;
+        const catObj = state.categories.find(c => c.main === targetMain);
+        if (!catObj) return;
+        catObj.subs = newOrder.slice();
+        localCache.set(`kb_cats_${state.userId}`, state.categories);
+        showToast('บันทึกลำดับหมวดย่อยแล้ว');
+
+        apiPost({ action: 'reorderSubCategories', userId: state.userId, mainCategory: targetMain, orderedSubs: newOrder })
+          .then(res => {
+            if (!res.ok) throw new Error(res.error || 'REORDER_SUB_FAILED');
+            if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+          })
+          .catch(err => {
+            state.categories = snapshot;
+            localCache.set(`kb_cats_${state.userId}`, state.categories);
+            renderCategoriesSection();
+            showToast('สลับลำดับหมวดย่อยไม่สำเร็จ: ' + (err.message || err));
+          });
+      }
+    }
+
+    // Rename Modal Handlers
+    function openRenameModal(type, mainName, oldName) {
+      state.pendingRenameModal = { type, mainName, oldName };
+      el('txtRenameTitle').textContent = type === 'main' ? 'แก้ไขชื่อหมวดหมู่หลัก' : 'แก้ไขชื่อหมวดหมู่ย่อย';
+      el('txtRenameSub').textContent = type === 'main'
+        ? `เปลี่ยนชื่อจาก "${oldName}"`
+        : `หมวดย่อยใน "${mainName}"`;
+      el('inpRenameValue').value = oldName;
+      el('modalRename').classList.remove('hidden');
+      setTimeout(() => {
+        el('inpRenameValue').focus();
+        el('inpRenameValue').select();
+      }, 60);
+    }
+
+    function submitRenameModal() {
+      const ctx = state.pendingRenameModal;
+      if (!ctx) return;
+      const newName = el('inpRenameValue').value.trim();
+      if (!newName) {
+        showToast('กรุณากรอกชื่อหมวดหมู่ใหม่');
+        return;
+      }
+      if (newName === ctx.oldName) {
+        el('modalRename').classList.add('hidden');
+        state.pendingRenameModal = null;
+        return;
+      }
+
+      const snapshot = {
+        categories: cloneCats(state.categories),
+        selectedMain: state.selectedMain,
+        selectedSub: state.selectedSub
+      };
+
+      if (ctx.type === 'main') {
+        if (state.categories.some(c => c.main === newName)) {
+          showToast(`มีหมวดหลัก "${newName}" อยู่แล้ว`);
+          return;
+        }
+        const target = state.categories.find(c => c.main === ctx.oldName);
+        if (target) target.main = newName;
+        if (state.selectedMain === ctx.oldName) state.selectedMain = newName;
+        localCache.set(`kb_cats_${state.userId}`, state.categories);
+        el('modalRename').classList.add('hidden');
+        state.pendingRenameModal = null;
+        renderCategoriesSection();
+        renderLiveProgress();
+        showToast(`เปลี่ยนชื่อเป็น "${newName}" แล้ว`);
+
+        apiPost({ action: 'renameMainCategory', userId: state.userId, oldMain: ctx.oldName, newMain: newName })
+          .then(res => {
+            if (!res.ok) throw new Error(res.error || 'RENAME_FAILED');
+            if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+          })
+          .catch(err => {
+            state.categories = snapshot.categories;
+            state.selectedMain = snapshot.selectedMain;
+            state.selectedSub = snapshot.selectedSub;
+            localCache.set(`kb_cats_${state.userId}`, state.categories);
+            renderCategoriesSection();
+            renderLiveProgress();
+            showToast('เปลี่ยนชื่อไม่สำเร็จ: ' + (err.message || err));
+          });
+      } else {
+        const catObj = state.categories.find(c => c.main === ctx.mainName);
+        if (!catObj) return;
+        if (catObj.subs.includes(newName)) {
+          showToast(`มีหมวดย่อย "${newName}" อยู่แล้ว`);
+          return;
+        }
+        const idx = catObj.subs.indexOf(ctx.oldName);
+        if (idx >= 0) catObj.subs[idx] = newName;
+        if (state.selectedMain === ctx.mainName && state.selectedSub === ctx.oldName) {
+          state.selectedSub = newName;
+        }
+        localCache.set(`kb_cats_${state.userId}`, state.categories);
+        el('modalRename').classList.add('hidden');
+        state.pendingRenameModal = null;
+        renderCategoriesSection();
+        showToast(`เปลี่ยนชื่อเป็น "${newName}" แล้ว`);
+
+        apiPost({
+          action: 'renameSubCategory',
+          userId: state.userId,
+          mainCategory: ctx.mainName,
+          oldSub: ctx.oldName,
+          newSub: newName
+        })
+          .then(res => {
+            if (!res.ok) throw new Error(res.error || 'RENAME_SUB_FAILED');
+            if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+          })
+          .catch(err => {
+            state.categories = snapshot.categories;
+            state.selectedMain = snapshot.selectedMain;
+            state.selectedSub = snapshot.selectedSub;
+            localCache.set(`kb_cats_${state.userId}`, state.categories);
+            renderCategoriesSection();
+            showToast('เปลี่ยนชื่อหมวดย่อยไม่สำเร็จ: ' + (err.message || err));
+          });
+      }
+    }
+
+    // Delete Confirmation Modal Handlers
+    function openDeleteConfirmModal(type, mainName, subName, rowEl) {
+      if (type === 'main' && state.categories.length <= 1) {
+        showToast('ต้องเหลือหมวดหลักอย่างน้อย 1 หมวดครับ');
+        return;
+      }
+      state.pendingDeleteModal = { type, mainName, subName, rowEl };
+      const label = type === 'main' ? `หมวด "${mainName}"` : `หมวดย่อย "${subName}"`;
+      el('txtDeleteConfirmDesc').innerHTML =
+        `ต้องการลบ <strong>${esc(label)}</strong> ใช่ไหม?<br>บิลเก่าที่บันทึกไว้แล้วจะไม่หาย`;
+      el('modalDeleteConfirm').classList.remove('hidden');
+    }
+
+    function executeConfirmedDelete() {
+      const ctx = state.pendingDeleteModal;
+      state.pendingDeleteModal = null;
+      el('modalDeleteConfirm').classList.add('hidden');
+      if (!ctx) return;
+
+      const snapshot = {
+        categories: cloneCats(state.categories),
+        selectedMain: state.selectedMain,
+        selectedSub: state.selectedSub
+      };
+
+      if (ctx.rowEl) ctx.rowEl.classList.add('row-removing');
+
+      setTimeout(() => {
+        if (ctx.type === 'main') {
+          state.categories = state.categories.filter(c => c.main !== ctx.mainName);
+          if (state.selectedMain === ctx.mainName && state.categories.length) {
+            state.selectedMain = state.categories[0].main;
+            state.selectedSub = state.categories[0].subs[0] || 'อื่นๆ';
+          }
+          localCache.set(`kb_cats_${state.userId}`, state.categories);
+          renderCategoriesSection();
+          renderLiveProgress();
+          showToast(`ลบหมวด "${ctx.mainName}" แล้ว`);
+
+          apiPost({ action: 'deleteMainCategory', userId: state.userId, mainCategory: ctx.mainName })
+            .then(res => {
+              if (!res.ok) throw new Error(res.error || 'DELETE_FAILED');
+              if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+            })
+            .catch(err => {
+              state.categories = snapshot.categories;
+              state.selectedMain = snapshot.selectedMain;
+              state.selectedSub = snapshot.selectedSub;
+              localCache.set(`kb_cats_${state.userId}`, state.categories);
+              renderCategoriesSection();
+              renderLiveProgress();
+              showToast('ลบหมวดไม่สำเร็จ: ' + (err.message || err));
+            });
+        } else {
+          const target = state.categories.find(c => c.main === ctx.mainName);
+          if (target) {
+            target.subs = target.subs.filter(s => s !== ctx.subName);
+            if (!target.subs.length) target.subs.push('อื่นๆ');
+            if (state.selectedMain === ctx.mainName && state.selectedSub === ctx.subName) {
+              state.selectedSub = target.subs[0];
+            }
+          }
+          localCache.set(`kb_cats_${state.userId}`, state.categories);
+          renderCategoriesSection();
+          showToast(`ลบหมวดย่อย "${ctx.subName}" แล้ว`);
+
+          apiPost({ action: 'deleteSubCategory', userId: state.userId, mainCategory: ctx.mainName, subCategory: ctx.subName })
+            .then(res => {
+              if (!res.ok) throw new Error(res.error || 'DELETE_SUB_FAILED');
+              if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+            })
+            .catch(err => {
+              state.categories = snapshot.categories;
+              state.selectedMain = snapshot.selectedMain;
+              state.selectedSub = snapshot.selectedSub;
+              localCache.set(`kb_cats_${state.userId}`, state.categories);
+              renderCategoriesSection();
+              showToast('ลบหมวดย่อยไม่สำเร็จ: ' + (err.message || err));
+            });
+        }
+      }, 200);
+    }
+
+    // Add Main / Sub Category (Optimistic)
+    function optimisticAddMainCategory() {
+      const name = el('inpNewMain').value.trim();
+      if (!name) return;
+
+      if (state.categories.some(c => c.main === name)) {
+        state.selectedMain = name;
+        el('inpNewMain').value = '';
+        renderCategoriesSection();
+        renderLiveProgress();
+        showToast(`เลือกหมวด "${name}" ที่มีอยู่แล้ว`);
+        return;
+      }
+
+      const snapshot = {
+        categories: cloneCats(state.categories),
+        selectedMain: state.selectedMain,
+        selectedSub: state.selectedSub
+      };
+
+      state.categories.push({ main: name, subs: ['อื่นๆ'] });
+      state.selectedMain = name;
+      state.selectedSub = 'อื่นๆ';
+      el('inpNewMain').value = '';
+      localCache.set(`kb_cats_${state.userId}`, state.categories);
+      renderCategoriesSection();
+      renderLiveProgress();
+      showToast(`เพิ่มหมวดหลัก "${name}" แล้ว`);
+
+      apiPost({ action: 'addMainCategory', userId: state.userId, mainCategory: name, subCategory: 'อื่นๆ' })
+        .then(res => {
+          if (!res.ok) throw new Error(res.error || 'ADD_FAILED');
+          if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+        })
+        .catch(err => {
+          state.categories = snapshot.categories;
+          state.selectedMain = snapshot.selectedMain;
+          state.selectedSub = snapshot.selectedSub;
+          localCache.set(`kb_cats_${state.userId}`, state.categories);
+          renderCategoriesSection();
+          renderLiveProgress();
+          showToast('เพิ่มหมวดไม่สำเร็จ: ' + (err.message || err));
+        });
+    }
+
+    function optimisticAddSubCategory() {
+      const name = el('inpNewSub').value.trim();
+      const targetMain = state.selectedMain;
+      if (!name || !targetMain) return;
+
+      const catObj = state.categories.find(c => c.main === targetMain);
+      if (!catObj) return;
+      if (catObj.subs.includes(name)) {
+        state.selectedSub = name;
+        el('inpNewSub').value = '';
+        renderCategoriesSection();
+        return;
+      }
+
+      const snapshot = {
+        categories: cloneCats(state.categories),
+        selectedSub: state.selectedSub
+      };
+
+      catObj.subs.push(name);
+      state.selectedSub = name;
+      el('inpNewSub').value = '';
+      localCache.set(`kb_cats_${state.userId}`, state.categories);
+      renderCategoriesSection();
+      showToast(`เพิ่มหมวดย่อย "${name}" แล้ว`);
+
+      apiPost({ action: 'addSubCategory', userId: state.userId, mainCategory: targetMain, subCategory: name })
+        .then(res => {
+          if (!res.ok) throw new Error(res.error || 'ADD_SUB_FAILED');
+          if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
+        })
+        .catch(err => {
+          state.categories = snapshot.categories;
+          state.selectedSub = snapshot.selectedSub;
+          localCache.set(`kb_cats_${state.userId}`, state.categories);
+          renderCategoriesSection();
+          showToast('เพิ่มหมวดย่อยไม่สำเร็จ: ' + (err.message || err));
+        });
     }
 
     function computeOptimisticProgress() {
@@ -1321,230 +1898,6 @@
       el('txtProgMonthAmt').textContent = `฿ ${formatBaht(monthTotal)}`;
     }
 
-    // ==========================================
-    // OPTIMISTIC CATEGORY CRUD (0.05s UI + SMOOTH UNDO)
-    // ==========================================
-
-    function optimisticAddMainCategory() {
-      const name = el('inpNewMain').value.trim();
-      if (!name) return;
-      flushPendingDelete();
-
-      if (state.categories.some(c => c.main === name)) {
-        state.selectedMain = name;
-        el('inpNewMain').value = '';
-        updateActiveChipStylesOnly();
-        showToast(`เลือกหมวด "${name}" ที่มีอยู่แล้ว`);
-        return;
-      }
-
-      const snapshot = {
-        categories: cloneCats(state.categories),
-        selectedMain: state.selectedMain,
-        selectedSub: state.selectedSub
-      };
-
-      state.categories.push({ main: name, subs: ['อื่นๆ'] });
-      state.selectedMain = name;
-      state.selectedSub = 'อื่นๆ';
-      el('inpNewMain').value = '';
-      localCache.set(`kb_cats_${state.userId}`, state.categories);
-
-      renderAllCategoryChips(name, null);
-      renderLiveProgress();
-      showToast(`เพิ่มหมวด "${name}" แล้ว`);
-
-      apiPost({ action: 'addMainCategory', userId: state.userId, mainCategory: name, subCategory: 'อื่นๆ' })
-        .then(res => {
-          if (!res.ok) throw new Error(res.error || 'ADD_FAILED');
-          localCache.set(`kb_cats_${state.userId}`, res.categories || state.categories);
-        })
-        .catch(err => {
-          state.categories = snapshot.categories;
-          state.selectedMain = snapshot.selectedMain;
-          state.selectedSub = snapshot.selectedSub;
-          localCache.set(`kb_cats_${state.userId}`, state.categories);
-          renderAllCategoryChips();
-          renderLiveProgress();
-          showToast('เพิ่มหมวดไม่สำเร็จ: ' + (err.message || err));
-        });
-    }
-
-    function optimisticDeleteMainCategory(mainName, chipEl) {
-      if (state.categories.length <= 1) {
-        showToast('ต้องเหลือหมวดหลักอย่างน้อย 1 หมวดครับ');
-        return;
-      }
-      flushPendingDelete();
-
-      const snapshot = {
-        categories: cloneCats(state.categories),
-        selectedMain: state.selectedMain,
-        selectedSub: state.selectedSub
-      };
-
-      // Smooth collapse animation before DOM removal
-      if (chipEl) chipEl.classList.add('chip-removing');
-
-      setTimeout(() => {
-        state.categories = state.categories.filter(c => c.main !== mainName);
-        if (state.selectedMain === mainName && state.categories.length) {
-          state.selectedMain = state.categories[0].main;
-          state.selectedSub = state.categories[0].subs[0] || 'อื่นๆ';
-        }
-        localCache.set(`kb_cats_${state.userId}`, state.categories);
-        renderAllCategoryChips();
-        renderLiveProgress();
-
-        const commitFn = () => {
-          apiPost({ action: 'deleteMainCategory', userId: state.userId, mainCategory: mainName })
-            .then(res => {
-              if (!res.ok) throw new Error(res.error || 'DELETE_FAILED');
-              if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
-            })
-            .catch(err => {
-              state.categories = snapshot.categories;
-              state.selectedMain = snapshot.selectedMain;
-              state.selectedSub = snapshot.selectedSub;
-              localCache.set(`kb_cats_${state.userId}`, state.categories);
-              renderAllCategoryChips(mainName, null);
-              renderLiveProgress();
-              showToast('ลบหมวดไม่สำเร็จ: ' + (err.message || err));
-            });
-        };
-
-        const undoFn = () => {
-          if (state.pendingDelete) {
-            clearTimeout(state.pendingDelete.timer);
-            state.pendingDelete = null;
-          }
-          state.categories = snapshot.categories;
-          state.selectedMain = snapshot.selectedMain;
-          state.selectedSub = snapshot.selectedSub;
-          localCache.set(`kb_cats_${state.userId}`, state.categories);
-          renderAllCategoryChips(mainName, null);
-          renderLiveProgress();
-          showToast(`กู้คืนหมวด "${mainName}" แล้ว`);
-        };
-
-        const timer = setTimeout(() => {
-          state.pendingDelete = null;
-          commitFn();
-        }, 3200);
-
-        state.pendingDelete = { timer, commitFn, undoFn };
-        showToast(`ลบหมวด "${mainName}" แล้ว`, undoFn, 3200);
-      }, 210);
-    }
-
-    function optimisticAddSubCategory() {
-      const name = el('inpNewSub').value.trim();
-      const targetMain = state.selectedMain;
-      if (!name || !targetMain) return;
-      flushPendingDelete();
-
-      const catObj = state.categories.find(c => c.main === targetMain);
-      if (!catObj) return;
-      if (catObj.subs.includes(name)) {
-        state.selectedSub = name;
-        el('inpNewSub').value = '';
-        updateActiveSubStyleOnly();
-        return;
-      }
-
-      const snapshot = {
-        categories: cloneCats(state.categories),
-        selectedSub: state.selectedSub
-      };
-
-      catObj.subs.push(name);
-      state.selectedSub = name;
-      el('inpNewSub').value = '';
-      localCache.set(`kb_cats_${state.userId}`, state.categories);
-
-      renderSubCategoryChips(catObj, name);
-      ensureValidSelection();
-      showToast(`เพิ่มหมวดย่อย "${name}" แล้ว`);
-
-      apiPost({ action: 'addSubCategory', userId: state.userId, mainCategory: targetMain, subCategory: name })
-        .then(res => {
-          if (!res.ok) throw new Error(res.error || 'ADD_SUB_FAILED');
-          localCache.set(`kb_cats_${state.userId}`, res.categories || state.categories);
-        })
-        .catch(err => {
-          state.categories = snapshot.categories;
-          state.selectedSub = snapshot.selectedSub;
-          localCache.set(`kb_cats_${state.userId}`, state.categories);
-          renderAllCategoryChips();
-          showToast('เพิ่มหมวดย่อยไม่สำเร็จ: ' + (err.message || err));
-        });
-    }
-
-    function optimisticDeleteSubCategory(mainName, subName, chipEl) {
-      const catObj = state.categories.find(c => c.main === mainName);
-      if (!catObj || catObj.subs.length <= 1) return;
-      flushPendingDelete();
-
-      const snapshot = {
-        categories: cloneCats(state.categories),
-        selectedSub: state.selectedSub
-      };
-
-      if (chipEl) chipEl.classList.add('chip-removing');
-
-      setTimeout(() => {
-        const target = state.categories.find(c => c.main === mainName);
-        if (target) {
-          target.subs = target.subs.filter(s => s !== subName);
-          if (!target.subs.length) target.subs.push('อื่นๆ');
-          if (state.selectedMain === mainName && state.selectedSub === subName) {
-            state.selectedSub = target.subs[0];
-          }
-        }
-        localCache.set(`kb_cats_${state.userId}`, state.categories);
-        renderAllCategoryChips();
-
-        const commitFn = () => {
-          apiPost({ action: 'deleteSubCategory', userId: state.userId, mainCategory: mainName, subCategory: subName })
-            .then(res => {
-              if (!res.ok) throw new Error(res.error || 'DELETE_SUB_FAILED');
-              if (res.categories) localCache.set(`kb_cats_${state.userId}`, res.categories);
-            })
-            .catch(err => {
-              state.categories = snapshot.categories;
-              state.selectedSub = snapshot.selectedSub;
-              localCache.set(`kb_cats_${state.userId}`, state.categories);
-              renderAllCategoryChips(null, subName);
-              showToast('ลบหมวดย่อยไม่สำเร็จ: ' + (err.message || err));
-            });
-        };
-
-        const undoFn = () => {
-          if (state.pendingDelete) {
-            clearTimeout(state.pendingDelete.timer);
-            state.pendingDelete = null;
-          }
-          state.categories = snapshot.categories;
-          state.selectedSub = snapshot.selectedSub;
-          localCache.set(`kb_cats_${state.userId}`, state.categories);
-          renderAllCategoryChips(null, subName);
-          showToast(`กู้คืนหมวดย่อย "${subName}" แล้ว`);
-        };
-
-        const timer = setTimeout(() => {
-          state.pendingDelete = null;
-          commitFn();
-        }, 3200);
-
-        state.pendingDelete = { timer, commitFn, undoFn };
-        showToast(`ลบ "${subName}" แล้ว`, undoFn, 3200);
-      }, 210);
-    }
-
-    // ==========================================
-    // OPTIMISTIC SAVE SLIP & 2-TAP CANCEL
-    // ==========================================
-
     function setModalSyncState(mode, errText) {
       const pill = el('pillSyncStatus');
       const closeBtn = el('btnModalClose');
@@ -1571,7 +1924,6 @@
 
     async function saveSlip() {
       if (state.syncingSave) return;
-      flushPendingDelete();
 
       if (!Number.isFinite(state.amount) || state.amount <= 0) {
         showToast('กรุณากด "แก้ไขยอด" เพื่อใส่ยอดเงินมากกว่า 0 บาท');
@@ -1595,7 +1947,6 @@
         slipTime: state.slip.slip_time
       };
 
-      // Optimistically display Success Modal immediately (0ms perceived lag)
       const opt = computeOptimisticProgress();
       el('txtModalAmt').textContent = `฿ ${formatBaht(payload.amount)}`;
       el('txtModalDesc').innerHTML =
@@ -1681,12 +2032,33 @@
         });
     }
 
-    // ==========================================
-    // INSTANT-CACHE MONTHLY SUMMARY
-    // ==========================================
+    // Modern SVG Donut Chart with Clean Segment Gaps & Fintech Palette
+    function renderSvgDonut(cats, totalAmount) {
+      const svg = el('donutSvg');
+      const r = 68;
+      const cx = 90;
+      const cy = 90;
+      const C = 2 * Math.PI * r;
+
+      if (!cats.length || totalAmount <= 0) {
+        svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="22" />`;
+        return;
+      }
+
+      const gap = cats.length > 1 ? 5 : 0;
+      let accPct = 0;
+      const circles = cats.map((c, idx) => {
+        const pal = FINTECH_PALETTE[idx % FINTECH_PALETTE.length];
+        const pct = Math.max(0, Number(c.percentage || 0));
+        const segLen = Math.max(2, (pct / 100) * C - gap);
+        const offset = (accPct / 100) * C;
+        accPct += pct;
+        return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${pal.solid}" stroke-width="22" stroke-dasharray="${segLen.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" stroke-linecap="butt" />`;
+      });
+      svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#F1F5F9" stroke-width="22" />` + circles.join('');
+    }
 
     async function loadAndRenderSummary(monthKey) {
-      flushPendingDelete();
       state.monthKey = monthKey || state.monthKey || getCurrentMonthKeyLocal();
       const reqId = ++state.summaryReqSeq;
       const cacheKey = `kb_sum_${state.userId}_${state.monthKey}`;
@@ -1733,39 +2105,31 @@
       el('txtDonutVal').textContent = `฿ ${Math.round(sum.totalAmount || 0).toLocaleString('th-TH')}`;
 
       const cats = sum.categories || [];
-      const ring = el('donutRing');
-      const list = el('listSumCats');
+      renderSvgDonut(cats, sum.totalAmount);
 
+      const list = el('listSumCats');
       if (!cats.length || sum.totalAmount <= 0) {
-        ring.style.background = '#E2E8F0';
         list.innerHTML = '<div style="text-align:center;color:#64748B;font-size:13px;padding:16px 0;">ยังไม่มีรายการบันทึกในเดือนนี้ครับ</div>';
       } else {
-        let acc = 0;
-        const stops = cats.map((c, idx) => {
-          const color = CHART_COLORS[idx % CHART_COLORS.length];
-          const start = acc;
-          acc += Number(c.percentage || 0);
-          return `${color} ${start.toFixed(1)}% ${Math.min(100, acc).toFixed(1)}%`;
-        });
-        ring.style.background = `conic-gradient(${stops.join(', ')})`;
-
         list.innerHTML = cats.map((c, idx) => {
-          const color = CHART_COLORS[idx % CHART_COLORS.length];
+          const pal = FINTECH_PALETTE[idx % FINTECH_PALETTE.length];
+          const pctStr = Number(c.percentage || 0).toFixed(1);
           return `
             <div class="sum-item">
               <div class="sum-item-row">
                 <div class="sum-item-left">
-                  <span class="color-dot" style="background:${color};"></span>
-                  <span>${esc(c.category)}</span>
-                  <span style="font-size:11px;font-weight:400;color:#64748B;">(${c.count} บิล)</span>
+                  <span class="color-dot" style="background:${pal.solid};"></span>
+                  <span>${pickCatIcon(c.category)}</span>
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.category)}</span>
+                  <span style="font-size:11px;font-weight:400;color:#64748B;">(${c.count})</span>
                 </div>
                 <div class="sum-item-right">
-                  ฿ ${formatBaht(c.amount)}
-                  <span class="sum-item-pct">${Number(c.percentage || 0).toFixed(1)}%</span>
+                  <span>฿ ${formatBaht(c.amount)}</span>
+                  <span class="pct-pill" style="background:${pal.soft};color:${pal.text};">${pctStr}%</span>
                 </div>
               </div>
               <div class="mini-bar">
-                <div class="mini-bar-fill" style="width:${Math.min(100, c.percentage || 0)}%; background:${color};"></div>
+                <div class="mini-bar-fill" style="width:${Math.min(100, c.percentage || 0)}%; background:${pal.solid};"></div>
               </div>
             </div>
           `;
@@ -1792,7 +2156,6 @@
 
     function closeLiffOrModal() {
       if (state.syncingSave) return;
-      flushPendingDelete();
       el('modalSuccess').classList.add('hidden');
       if (el('pillSyncStatus').classList.contains('error')) return;
       try {
@@ -1829,7 +2192,7 @@
 
       el('btnToggleManage').addEventListener('click', () => {
         state.manageMode = !state.manageMode;
-        renderAllCategoryChips();
+        renderCategoriesSection();
       });
 
       el('btnAddMain').addEventListener('click', optimisticAddMainCategory);
@@ -1840,6 +2203,23 @@
       el('btnAddSub').addEventListener('click', optimisticAddSubCategory);
       el('inpNewSub').addEventListener('keydown', (ev) => {
         if (ev.key === 'Enter') optimisticAddSubCategory();
+      });
+
+      // Delete Confirmation Modal buttons
+      el('btnCancelDeleteModal').addEventListener('click', () => {
+        state.pendingDeleteModal = null;
+        el('modalDeleteConfirm').classList.add('hidden');
+      });
+      el('btnConfirmDeleteModal').addEventListener('click', executeConfirmedDelete);
+
+      // Rename Modal buttons
+      el('btnCancelRenameModal').addEventListener('click', () => {
+        state.pendingRenameModal = null;
+        el('modalRename').classList.add('hidden');
+      });
+      el('btnConfirmRenameModal').addEventListener('click', submitRenameModal);
+      el('inpRenameValue').addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') submitRenameModal();
       });
 
       el('btnSaveSlip').addEventListener('click', saveSlip);
@@ -1892,7 +2272,6 @@
       }
     }
 
-    // Parallel Init: start GAS fetch immediately when params are already in URL
     async function init() {
       let liffPromise = Promise.resolve();
       if (window.liff && state.liffId) {
