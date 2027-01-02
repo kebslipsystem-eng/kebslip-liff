@@ -905,7 +905,9 @@
 
   <script>
     const HTTPS = 'https:' + '//';
-    const GAS_API_URL = HTTPS + '[script.google.com/macros/s/AKfycbwfe_yqEVRb4wECKFy4NBKZYLnVGKeGZAHNyOVlxrkYNM6-HZW0qu80GYPj3H_lZg/exec](https://script.google.com/macros/s/AKfycbwfe_yqEVRb4wECKFy4NBKZYLnVGKeGZAHNyOVlxrkYNM6-HZW0qu80GYPj3H_lZg/exec)';
+        const GAS_DEPLOY_ID = 'AKfycbwfe_yqEVRb4wECKFy4NBKZYLnVGKeGZAHNyOVlxrkYNM6-HZW0qu80GYPj3H_lZg';
+    const GAS_API_URL = HTTPS + ['script', 'google', 'com'].join('.') + '/macros/s/' + GAS_DEPLOY_ID + '/exec';
+
     const CHART_COLORS = ['#1D4ED8', '#F97316', '#16A34A', '#7C3AED', '#0EA5E9', '#EC4899', '#EAB308', '#14B8A6'];
     const THAI_MONTHS_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
     const THAI_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
