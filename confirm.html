@@ -597,7 +597,7 @@
             <div class="brand-sub">ระบบจัดการรายจ่ายอัจฉริยะ</div>
           </div>
         </div>
-        <span class="ver-pill">V3.3</span>
+        <span class="ver-pill">V3.4</span>
       </div>
     </header>
 
@@ -764,7 +764,7 @@
     const THAI_MONTHS_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
     const THAI_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
-    // แกะพารามิเตอร์ทั้งจาก URL ปกติ และจาก liff.state ที่แอป LINE ส่งมา
+    // แกะพารามิเตอร์ทั้งจาก URL ปกติ, hash และ liff.state (รองรับกรณีเข้ารหัส 1-2 ชั้น)
     function parseEntryParams() {
       const merged = {};
       const mergeFrom = (searchStr) => {
@@ -777,14 +777,18 @@
       };
 
       const rawSearch = new URLSearchParams(window.location.search);
-      const liffState = rawSearch.get('liff.state');
+      let liffState = rawSearch.get('liff.state');
       if (liffState) {
-        try {
-          const decoded = decodeURIComponent(liffState);
-          mergeFrom(decoded);
-        } catch (_) {
-          mergeFrom(liffState);
+        for (let i = 0; i < 2; i++) {
+          try {
+            const dec = decodeURIComponent(liffState);
+            if (dec === liffState) break;
+            liffState = dec;
+          } catch (_) {
+            break;
+          }
         }
+        mergeFrom(liffState);
       }
       mergeFrom(window.location.search);
       if (window.location.hash && window.location.hash.includes('=')) {
@@ -851,7 +855,7 @@
 
     function pickCatIcon(name) {
       const s = String(name || '');
-      if (/เดินทาง|น้ำมัน|รถ|ขนส่ง|ทางด่วน|726512|728671|729674|882059/.test(s)) return '🚗';
+      if (/เดินทาง|น้ำมัน|รถ|ขนส่ง|ทางด่วน|ซ่อม|726512|728671|729674|882059/.test(s)) return '🚗';
       if (/อาหาร|กาแฟ|เครื่องดื่ม|กิน/.test(s)) return '🍽️';
       if (/ต้นทุน|สินค้า|วัตถุดิบ|สต็อก|ยาง/.test(s)) return '📦';
       if (/บิล|เช่า|ไฟ|น้ำ|เน็ต/.test(s)) return '🧾';
@@ -1363,9 +1367,24 @@
     async function init() {
       switchSection('viewLoading');
 
-      // init LIFF SDK แบบไม่บล็อกการโหลดข้อมูล (เพื่อให้ปุ่มปิดหน้าต่างใน LINE ทำงานได้)
       if (window.liff && state.liffId) {
-        try { await window.liff.init({ liffId: state.liffId }); } catch (_) {}
+        try {
+          await window.liff.init({ liffId: state.liffId });
+          // อ่านพารามิเตอร์ซ้ำหลัง liff.init เผื่อ SDK รีไรท์ URL
+          const refreshed = parseEntryParams();
+          if (!state.txId && refreshed.txId) state.txId = refreshed.txId;
+          if (!state.userId && refreshed.userId) state.userId = refreshed.userId;
+          if (refreshed.view) state.view = refreshed.view;
+          if (refreshed.month) state.monthKey = refreshed.month;
+
+          // กรณีเปิด LIFF จาก Rich Menu โดยไม่มี userId ใน URL
+          if (!state.userId) {
+            const ctx = window.liff.getContext && window.liff.getContext();
+            if (ctx) {
+              state.userId = ctx.groupId || ctx.roomId || ctx.userId || '';
+            }
+          }
+        } catch (_) {}
       }
 
       try {
